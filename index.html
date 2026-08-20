@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a1428">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fintech Blocks">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232f80ff'/%3E%3Cstop offset='100%25' stop-color='%2300e5ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='55' r='34' fill='url(%23g)'/%3E%3Crect x='28' y='46' width='44' height='18' rx='9' fill='%23e9f7ff'/%3E%3Ccircle cx='40' cy='55' r='3.4' fill='%23062045'/%3E%3Ccircle cx='60' cy='55' r='3.4' fill='%23062045'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a1428'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232f80ff'/%3E%3Cstop offset='100%25' stop-color='%2300e5ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='57' r='32' fill='url(%23g)'/%3E%3Crect x='30' y='48' width='40' height='16' rx='8' fill='%23e9f7ff'/%3E%3Ccircle cx='41' cy='56' r='3' fill='%23062045'/%3E%3Ccircle cx='59' cy='56' r='3' fill='%23062045'/%3E%3C/svg%3E">
+<title>FINTECH BLOCKS — Construye. Aprende. Invierte. Evoluciona.</title>
+<style>
+/* ============================================================
+   CONFIGURATION / DESIGN TOKENS
+   ============================================================ */
+:root{
+  --bg-deep:#040814;
+  --bg-navy:#0a1428;
+  --bg-navy2:#0e1c38;
+  --blue:#2f6bff;
+  --blue2:#1846c4;
+  --cyan:#00e5ff;
+  --green:#00e676;
+  --gold:#ffd54a;
+  --purple:#a855f7;
+  --red:#ff5566;
+  --white:#eef4ff;
+  --glass:rgba(255,255,255,0.06);
+  --glass-strong:rgba(255,255,255,0.10);
+  --border:rgba(120,170,255,0.22);
+  --radius:18px;
+  --radius-sm:10px;
+  font-size:16px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none;}
+html{
+  height:100%;
+  height:calc(var(--vh, 1vh) * 100);
+  touch-action:manipulation;
+  overscroll-behavior:none;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+html,body{
+  margin:0; padding:0; width:100%;
+  height:100%;
+  height:calc(var(--vh, 1vh) * 100);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(47,107,255,0.25), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(0,229,255,0.18), transparent 50%),
+    linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-navy) 55%, var(--bg-navy2) 100%);
+  color:var(--white);
+  font-family:'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  overflow:hidden;
+  overscroll-behavior:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+#app{
+  position:relative; width:100%;
+  height:100vh; height:calc(var(--vh, 1vh) * 100); height:100dvh;
+  overflow:hidden;
+}
+/* landscape-on-phone hint (tablets have enough height and never match this) */
+#landscapeHint{
+  display:none; position:fixed; inset:0; z-index:200; background:var(--bg-deep);
+  align-items:center; justify-content:center; text-align:center; padding:30px; flex-direction:column; gap:14px;
+}
+#landscapeHint span{font-size:3rem;}
+@media (orientation:landscape) and (max-height:520px){
+  #landscapeHint{display:flex;}
+  #app{display:none;}
+}
+
+/* animated background grid lines */
+.bg-lines{position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.35;
+  background-image:
+    linear-gradient(rgba(47,107,255,0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47,107,255,0.12) 1px, transparent 1px);
+  background-size:42px 42px;
+  animation:gridDrift 30s linear infinite;
+}
+@keyframes gridDrift{ from{background-position:0 0,0 0;} to{background-position:420px 420px,420px 420px;} }
+.bg-particles{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
+.bg-particles span{
+  position:absolute; bottom:-10px; width:4px; height:4px; border-radius:50%;
+  background:var(--cyan); opacity:0.6; filter:blur(0.5px);
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  from{transform:translateY(0) translateX(0); opacity:0;}
+  10%{opacity:0.8;}
+  to{transform:translateY(-110vh) translateX(20px); opacity:0;}
+}
+
+/* screens */
+.screen{
+  position:absolute; inset:0; z-index:1;
+  display:none; flex-direction:column; align-items:center;
+  overflow-y:auto; overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  touch-action:pan-y;
+  padding:calc(18px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+  animation:fadeIn .35s ease;
+}
+.screen.active{display:flex;}
+@keyframes fadeIn{ from{opacity:0; transform:scale(.98);} to{opacity:1; transform:scale(1);} }
+
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:0 8px 32px rgba(0,0,0,0.35);
+}
+
+h1,h2,h3,p{margin:0;}
+.title-logo{
+  font-size:clamp(2rem, 8vw, 3.4rem);
+  font-weight:800; letter-spacing:2px; text-align:center;
+  background:linear-gradient(90deg, var(--cyan), var(--blue), var(--green));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 0 40px rgba(0,229,255,0.25);
+  filter:drop-shadow(0 4px 18px rgba(47,107,255,0.4));
+}
+.subtitle{
+  text-align:center; color:#aebfe6; font-size:clamp(0.85rem,3vw,1.05rem);
+  letter-spacing:1px; margin-top:6px; font-style:italic;
+}
+
+/* buttons */
+.btn{
+  font-family:inherit; font-weight:700; font-size:1rem; letter-spacing:0.5px;
+  color:var(--white); padding:14px 26px; border-radius:14px; border:1px solid var(--border);
+  background:linear-gradient(135deg, rgba(47,107,255,0.35), rgba(0,229,255,0.18));
+  cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px;
+  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  box-shadow:0 4px 18px rgba(47,107,255,0.25);
+  width:100%; max-width:340px;
+  touch-action:manipulation; min-height:44px;
+}
+.btn:hover{transform:translateY(-2px); filter:brightness(1.15);}
+.btn:active{transform:translateY(0) scale(.97);}
+.btn.primary{
+  background:linear-gradient(135deg, var(--blue), var(--cyan));
+  box-shadow:0 6px 24px rgba(0,229,255,0.35);
+}
+.btn.gold{background:linear-gradient(135deg,#caa227,var(--gold)); color:#231800;}
+.btn.small{padding:9px 16px; font-size:0.85rem; width:auto; max-width:none;}
+.btn.ghost{background:rgba(255,255,255,0.04);}
+.btn:disabled{opacity:0.35; cursor:not-allowed; filter:none; transform:none;}
+.btn-row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; width:100%; max-width:420px;}
+
+.menu-col{display:flex; flex-direction:column; gap:14px; align-items:center; width:100%; max-width:380px; margin-top:26px;}
+
+/* ---------- START SCREEN ---------- */
+#screen-start{justify-content:center;}
+.start-fin{margin:10px 0 4px;}
+.version-tag{position:absolute; bottom:8px; right:12px; font-size:0.65rem; color:#5a6d99; letter-spacing:1px;}
+
+/* ---------- TOPBAR ---------- */
+.topbar{
+  width:100%; max-width:900px; display:flex; align-items:center; justify-content:space-between;
+  gap:8px; padding:8px 4px; margin-bottom:10px;
+}
+.topbar .btn.small{padding:8px 12px;}
+.topbar-title{font-weight:800; letter-spacing:1px; font-size:1.1rem; color:var(--cyan); text-align:center; flex:1;}
+
+/* ---------- LEVEL MAP ---------- */
+#screen-levelmap{padding-top:10px;}
+.world-block{width:100%; max-width:900px; margin-bottom:22px;}
+.world-header{
+  display:flex; align-items:center; gap:10px; padding:10px 16px; border-radius:14px;
+  margin-bottom:10px; font-weight:800; letter-spacing:1px;
+}
+.world-1 .world-header{background:linear-gradient(90deg, rgba(0,230,118,0.25), transparent);}
+.world-2 .world-header{background:linear-gradient(90deg, rgba(47,107,255,0.25), transparent);}
+.world-3 .world-header{background:linear-gradient(90deg, rgba(0,229,255,0.25), transparent);}
+.world-4 .world-header{background:linear-gradient(90deg, rgba(168,85,247,0.25), transparent);}
+.world-5 .world-header{background:linear-gradient(90deg, rgba(255,213,74,0.25), transparent);}
+.world-6 .world-header{background:linear-gradient(90deg, rgba(255,107,107,0.28), transparent);}
+.world-7 .world-header{background:linear-gradient(90deg, rgba(255,90,200,0.28), transparent);}
+.level-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(76px,1fr)); gap:10px; width:100%; max-width:900px;}
+.level-node{
+  aspect-ratio:1/1; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:2px; font-weight:800; font-size:1rem; cursor:pointer; position:relative;
+  background:var(--glass); border:1px solid var(--border); transition:transform .15s;
+  touch-action:manipulation; min-height:44px;
+}
+.level-node:hover{transform:translateY(-3px);}
+.level-node.locked{opacity:0.4; cursor:not-allowed;}
+.level-node.locked:hover{transform:none;}
+.level-node.done{border-color:var(--green); box-shadow:0 0 16px rgba(0,230,118,0.35);}
+.level-node.boss{border-color:var(--gold); box-shadow:0 0 16px rgba(255,213,74,0.3);}
+.level-node .stars{font-size:0.6rem; letter-spacing:1px; color:var(--gold);}
+.level-node .lock-ic{font-size:1.3rem;}
+
+/* ---------- GAME SCREEN ---------- */
+#screen-game{padding-top:6px;}
+.hud{
+  width:100%; max-width:760px; display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
+  padding:10px; margin-bottom:8px;
+}
+.hud-item{display:flex; flex-direction:column; align-items:center; padding:6px 4px; border-radius:12px;}
+.hud-label{font-size:0.62rem; letter-spacing:1px; color:#93a8d6;}
+.hud-value{font-size:1.05rem; font-weight:800; color:var(--cyan);}
+.hud-value.gold{color:var(--gold);}
+.hud-value.green{color:var(--green);}
+.mission-bar{
+  width:100%; max-width:760px; padding:10px 14px; margin-bottom:10px; display:flex; flex-direction:column; gap:6px;
+}
+.mission-text{font-size:0.85rem; color:var(--white); font-weight:600;}
+.mission-progress-track{width:100%; height:8px; border-radius:6px; background:rgba(255,255,255,0.08); overflow:hidden;}
+.mission-progress-fill{height:100%; background:linear-gradient(90deg,var(--blue),var(--cyan)); width:0%; transition:width .3s ease;}
+.timer-row{display:flex; gap:10px; align-items:center; font-size:0.78rem; color:#ffb0b0;}
+
+.board-wrap{position:relative; margin:4px auto 10px;}
+#board{
+  display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(8,1fr);
+  width:min(88vw, 62vh, 460px); height:min(88vw, 62vh, 460px);
+  gap:3px; padding:8px; border-radius:16px;
+  background:rgba(4,10,22,0.6); border:1px solid var(--border);
+  box-shadow:inset 0 0 30px rgba(0,0,0,0.5);
+  touch-action:none;
+}
+.cell{
+  border-radius:5px; background:rgba(255,255,255,0.045);
+  border:1px solid rgba(255,255,255,0.05);
+  position:relative; transition:background .12s;
+}
+.cell.filled{box-shadow:inset 0 0 0 1px rgba(255,255,255,0.25);}
+.cell.obstacle{
+  background:repeating-linear-gradient(45deg, rgba(255,85,102,0.35), rgba(255,85,102,0.35) 4px, rgba(255,85,102,0.15) 4px, rgba(255,85,102,0.15) 8px);
+  border:1px solid rgba(255,85,102,0.5);
+}
+.cell.ghost-ok{background:rgba(0,230,118,0.35); box-shadow:inset 0 0 0 2px rgba(0,230,118,0.7);}
+.cell.ghost-bad{background:rgba(255,85,102,0.35); box-shadow:inset 0 0 0 2px rgba(255,85,102,0.7);}
+.cell.ai-hint{animation:aiPulse 0.9s ease-in-out infinite;}
+@keyframes aiPulse{0%,100%{box-shadow:inset 0 0 0 2px rgba(255,213,74,0.9);} 50%{box-shadow:inset 0 0 0 2px rgba(255,213,74,0.2);}}
+.cell.clearing{animation:cellClear .4s ease forwards;}
+@keyframes cellClear{ 0%{transform:scale(1); opacity:1;} 60%{transform:scale(1.25); opacity:0.7;} 100%{transform:scale(0.2); opacity:0;} }
+.cell.liquidity-pick{outline:2px dashed var(--purple);}
+
+.tray-wrap{
+  display:flex; gap:14px; justify-content:center; align-items:flex-end;
+  width:100%; max-width:520px; padding:10px; margin-bottom:6px; min-height:96px;
+}
+.tray-slot{
+  width:96px; height:96px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+  background:var(--glass); border:1px solid var(--border); position:relative; cursor:grab;
+  transition:opacity .2s, transform .2s;
+  touch-action:none;
+}
+.tray-slot.used{opacity:0.15; cursor:default;}
+.tray-slot.selected{border-color:var(--cyan); box-shadow:0 0 14px rgba(0,229,255,0.5);}
+.tray-piece-grid{display:grid; gap:2px;}
+.piece-cell{border-radius:3px;}
+
+.dragging-piece{position:fixed; pointer-events:none; z-index:50; display:grid; gap:3px; opacity:0.92;}
+
+.powerup-bar{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; width:100%; max-width:600px; margin-top:4px;}
+.powerup-btn{
+  width:58px; height:58px; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:var(--glass); border:1px solid var(--border); cursor:pointer; position:relative; font-size:1.3rem;
+  touch-action:manipulation;
+}
+.powerup-btn .pu-count{position:absolute; bottom:2px; right:4px; font-size:0.6rem; font-weight:800; color:var(--gold);}
+.powerup-btn.locked{opacity:0.25; cursor:not-allowed;}
+.powerup-btn.active-mode{border-color:var(--gold); box-shadow:0 0 14px rgba(255,213,74,0.5);}
+.powerup-btn.zero{opacity:0.35;}
+
+/* FIN avatar */
+.fin-panel{display:flex; align-items:center; gap:10px; width:100%; max-width:600px; margin:10px auto 4px; padding:10px 14px;}
+.fin-avatar{width:52px; height:52px; flex-shrink:0; position:relative;}
+.fin-avatar svg{width:100%; height:100%; animation:finBob 2.4s ease-in-out infinite;}
+@keyframes finBob{0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);}}
+.fin-avatar.talk svg{animation:finTalk .35s ease-in-out infinite;}
+@keyframes finTalk{0%,100%{transform:scale(1);} 50%{transform:scale(1.06);}}
+.fin-avatar.happy svg .fin-visor{fill:#00ffb0;}
+.fin-avatar.sad svg .fin-visor{fill:#ff8080;}
+.fin-bubble{flex:1; font-size:0.82rem; color:#dce6ff; line-height:1.3; min-height:1.4em;}
+.fin-bubble b{color:var(--cyan);}
+
+/* overlays: level complete / fail / final */
+.overlay{
+  position:absolute; inset:0; z-index:20; display:none; align-items:center; justify-content:center;
+  background:rgba(2,6,16,0.78); backdrop-filter:blur(6px); padding:16px;
+}
+.overlay.active{display:flex;}
+.overlay-card{
+  width:100%; max-width:420px; padding:26px 22px; text-align:center; display:flex; flex-direction:column; gap:12px;
+  animation:popIn .4s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes popIn{ from{transform:scale(.7); opacity:0;} to{transform:scale(1); opacity:1;} }
+.stars-row{font-size:2.4rem; letter-spacing:8px;}
+.star-dim{color:rgba(255,255,255,0.15);}
+.star-lit{color:var(--gold); text-shadow:0 0 16px rgba(255,213,74,0.7); animation:starPop .5s ease;}
+@keyframes starPop{from{transform:scale(0) rotate(-30deg);} to{transform:scale(1) rotate(0);}}
+.xp-gain{font-size:1.3rem; font-weight:800; color:var(--green);}
+.overlay-quote{font-size:0.9rem; font-style:italic; color:#cfe0ff; padding:10px; border-radius:10px; background:rgba(255,255,255,0.05);}
+.concept-capsule{padding:12px; border-radius:12px; background:rgba(47,107,255,0.14); border:1px solid var(--border); text-align:left;}
+.concept-capsule h4{color:var(--cyan); font-size:0.85rem; letter-spacing:1px; margin-bottom:6px;}
+.concept-capsule p{font-size:0.8rem; color:#dbe6ff; line-height:1.4;}
+
+/* floating score popups & particles */
+.float-pop{position:absolute; font-weight:800; pointer-events:none; z-index:15; animation:floatPop 1s ease forwards; text-shadow:0 2px 8px rgba(0,0,0,0.6);}
+@keyframes floatPop{ 0%{transform:translateY(0) scale(0.6); opacity:0;} 15%{opacity:1; transform:translateY(-6px) scale(1.15);} 100%{transform:translateY(-60px) scale(1); opacity:0;} }
+.particle-burst{position:absolute; width:6px; height:6px; border-radius:50%; pointer-events:none; z-index:14; animation:burst .7s ease-out forwards;}
+@keyframes burst{ 0%{transform:translate(0,0) scale(1); opacity:1;} 100%{transform:translate(var(--dx),var(--dy)) scale(0); opacity:0;} }
+
+/* toast (achievement) */
+.toast{
+  position:fixed; top:-100px; left:50%; transform:translateX(-50%); z-index:60;
+  padding:14px 22px; display:flex; gap:12px; align-items:center; min-width:260px; max-width:90vw;
+  transition:top .45s cubic-bezier(.2,1.2,.4,1);
+  border-color:var(--gold);
+}
+.toast.show{top:16px;}
+.toast .t-ic{font-size:1.6rem;}
+.toast .t-title{font-size:0.65rem; letter-spacing:1px; color:var(--gold);}
+.toast .t-name{font-weight:800; font-size:0.95rem;}
+
+/* achievements screen */
+.ach-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:10px; width:100%; max-width:900px;}
+.ach-card{padding:12px; text-align:center; display:flex; flex-direction:column; gap:4px; align-items:center;}
+.ach-card.locked{opacity:0.35; filter:grayscale(1);}
+.ach-card .a-ic{font-size:1.8rem;}
+.ach-card .a-name{font-weight:800; font-size:0.8rem;}
+.ach-card .a-desc{font-size:0.68rem; color:#9fb0d8;}
+
+/* academy screen */
+.concept-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:10px; width:100%; max-width:900px;}
+.concept-card{padding:12px; text-align:center; cursor:pointer; display:flex; flex-direction:column; gap:4px; align-items:center;}
+.concept-card.locked{opacity:0.3; cursor:not-allowed;}
+.concept-card .c-num{font-size:0.65rem; color:#8ea3d6;}
+.concept-card .c-name{font-weight:800; font-size:0.82rem; color:var(--cyan);}
+.modal{
+  position:fixed; inset:0; z-index:70; display:none; align-items:center; justify-content:center; padding:16px;
+  background:rgba(2,6,16,0.82); backdrop-filter:blur(6px);
+}
+.modal.active{display:flex;}
+.modal-card{max-width:440px; width:100%; padding:24px; text-align:left; display:flex; flex-direction:column; gap:10px;}
+
+/* settings */
+.settings-list{display:flex; flex-direction:column; gap:12px; width:100%; max-width:420px;}
+.setting-row{display:flex; align-items:center; justify-content:space-between; padding:14px 16px;}
+.setting-row span{font-weight:700; font-size:0.92rem;}
+.switch{position:relative; width:52px; height:28px; border-radius:20px; background:rgba(255,255,255,0.12); cursor:pointer; flex-shrink:0;}
+.switch.on{background:linear-gradient(90deg,var(--blue),var(--cyan));}
+.switch .knob{position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition:left .2s;}
+.switch.on .knob{left:27px;}
+
+/* how to play */
+.howto-list{display:flex; flex-direction:column; gap:10px; width:100%; max-width:520px;}
+.howto-item{display:flex; gap:12px; align-items:flex-start; padding:12px 14px;}
+.howto-item .h-ic{font-size:1.4rem;}
+.howto-item p{font-size:0.82rem; color:#dbe6ff; line-height:1.4;}
+
+/* final master screen */
+#screen-final{justify-content:center;}
+.final-stats{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; max-width:420px;}
+.final-stat{padding:12px; text-align:center;}
+.final-stat .f-val{font-size:1.3rem; font-weight:800; color:var(--gold);}
+.final-stat .f-lbl{font-size:0.62rem; letter-spacing:1px; color:#9fb0d8;}
+
+/* preintro modal */
+.preintro-card{max-width:420px;}
+.preintro-card .badge{align-self:center; padding:4px 12px; border-radius:20px; background:rgba(0,229,255,0.15); font-size:0.7rem; letter-spacing:1px; color:var(--cyan);}
+
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-thumb{background:rgba(120,170,255,0.3); border-radius:8px;}
+
+/* mobile/touch: keep taps snappy and prevent accidental gestures on custom controls.
+   Note: .tray-slot and #board intentionally keep touch-action:none (set above) so a
+   piece drag can't be hijacked by page scrolling. */
+.switch, .concept-card, .ach-card, .level-node, .toast, .modal-card{ touch-action:manipulation; }
+img, svg{ -webkit-user-drag:none; user-drag:none; }
+
+@media (max-width:480px){
+  .hud{grid-template-columns:repeat(4,1fr); gap:6px;}
+  .hud-value{font-size:0.92rem;}
+  .tray-slot{width:80px; height:80px;}
+  .title-logo{font-size:2.1rem;}
+}
+@media (max-width:340px){
+  .tray-slot{width:68px; height:68px;}
+  .powerup-btn{width:48px; height:48px; font-size:1.05rem;}
+}
+/* tablets: use the extra room for a bigger board and tray */
+@media (min-width:700px){
+  #board{ width:min(70vw, 66vh, 560px); height:min(70vw, 66vh, 560px); }
+  .tray-slot{ width:112px; height:112px; }
+  .powerup-btn{ width:66px; height:66px; font-size:1.5rem; }
+}
+</style>
+</head>
+<body>
+<div id="landscapeHint">
+  <span>📱↻</span>
+  <h2 style="color:#00e5ff;">Gira tu teléfono</h2>
+  <p style="color:#cfe0ff; max-width:320px; font-size:0.9rem;">FINTECH BLOCKS se juega mejor en vertical. Gira tu dispositivo para continuar.</p>
+</div>
+<div id="app">
+  <div class="bg-lines"></div>
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- ============== START SCREEN ============== -->
+  <section class="screen" id="screen-start">
+    <div style="flex:1"></div>
+    <div class="start-fin" id="startFinHolder"></div>
+    <h1 class="title-logo" id="gameTitle">FINTECH BLOCKS</h1>
+    <p class="subtitle">Construye. Aprende. Invierte. Evoluciona.</p>
+    <div class="menu-col">
+      <button class="btn primary" id="btnPlay">▶ JUGAR</button>
+      <button class="btn ghost" id="btnAcademyMenu">📚 CONCEPTOS FINTECH</button>
+      <button class="btn ghost" id="btnAchMenu">🏆 LOGROS</button>
+      <button class="btn ghost" id="btnSettingsMenu">⚙ CONFIGURACIÓN</button>
+      <button class="btn ghost" id="btnHowMenu">ℹ CÓMO JUGAR</button>
+    </div>
+    <div style="flex:1"></div>
+    <div class="version-tag">v1.0 · un solo archivo · sin conexión</div>
+  </section>
+
+  <!-- ============== LEVEL MAP ============== -->
+  <section class="screen" id="screen-levelmap">
+    <div class="topbar">
+      <button class="btn small ghost" data-nav="start">⟵ Menú</button>
+      <div class="topbar-title">MAPA DE NIVELES</div>
+      <div style="width:70px"></div>
+    </div>
+    <div id="worldsContainer" style="width:100%; display:flex; flex-direction:column; align-items:center;"></div>
+  </section>
+
+  <!-- ============== GAME SCREEN ============== -->
+  <section class="screen" id="screen-game">
+    <div class="topbar">
+      <button class="btn small ghost" id="btnGamePause">⟵ Salir</button>
+      <div class="topbar-title" id="gameLevelTitle">NIVEL 1</div>
+      <button class="btn small ghost" id="btnGameSound">🔊</button>
+    </div>
+
+    <div class="hud glass">
+      <div class="hud-item"><span class="hud-label">SCORE</span><span class="hud-value" id="hudScore">0</span></div>
+      <div class="hud-item"><span class="hud-label">HIGH SCORE</span><span class="hud-value gold" id="hudHigh">0</span></div>
+      <div class="hud-item"><span class="hud-label">COMBO</span><span class="hud-value green" id="hudCombo">x0</span></div>
+      <div class="hud-item"><span class="hud-label">LEVEL</span><span class="hud-value" id="hudLevel">1</span></div>
+    </div>
+
+    <div class="mission-bar glass">
+      <span class="mission-text" id="missionText">Misión: —</span>
+      <div class="mission-progress-track"><div class="mission-progress-fill" id="missionFill"></div></div>
+      <div class="timer-row" id="timerRow" style="display:none;">⏱ Tiempo restante: <span id="timerVal">--</span>s</div>
+    </div>
+
+    <div class="board-wrap">
+      <div id="board"></div>
+    </div>
+
+    <div class="tray-wrap" id="trayWrap"></div>
+
+    <div class="powerup-bar" id="powerupBar"></div>
+
+    <div class="fin-panel glass">
+      <div class="fin-avatar" id="finAvatarGame"></div>
+      <div class="fin-bubble" id="finBubbleGame">¡Hola! Soy Fin, tu asistente financiero. ¡Vamos a construir tu estrategia!</div>
+    </div>
+  </section>
+
+  <!-- ============== ACHIEVEMENTS ============== -->
+  <section class="screen" id="screen-achievements">
+    <div class="topbar">
+      <button class="btn small ghost" data-nav="start">⟵ Menú</button>
+      <div class="topbar-title">🏆 LOGROS</div>
+      <div style="width:70px"></div>
+    </div>
+    <div class="ach-grid" id="achGrid"></div>
+  </section>
+
+  <!-- ============== ACADEMY ============== -->
+  <section class="screen" id="screen-academy">
+    <div class="topbar">
+      <button class="btn small ghost" data-nav="start">⟵ Menú</button>
+      <div class="topbar-title">📚 FINTECH ACADEMY</div>
+      <div style="width:70px"></div>
+    </div>
+    <div class="concept-grid" id="conceptGrid"></div>
+  </section>
+
+  <!-- ============== SETTINGS ============== -->
+  <section class="screen" id="screen-settings">
+    <div class="topbar">
+      <button class="btn small ghost" data-nav="start">⟵ Menú</button>
+      <div class="topbar-title">⚙ CONFIGURACIÓN</div>
+      <div style="width:70px"></div>
+    </div>
+    <div class="settings-list">
+      <div class="setting-row glass"><span>🔊 SONIDO</span><div class="switch" id="swSound"><div class="knob"></div></div></div>
+      <div class="setting-row glass"><span>🗣 VOZ</span><div class="switch" id="swVoice"><div class="knob"></div></div></div>
+      <div class="setting-row glass"><span>🎵 MÚSICA</span><div class="switch" id="swMusic"><div class="knob"></div></div></div>
+      <button class="btn ghost" id="btnResetProgress" style="margin-top:10px; color:#ff9d9d;">🗑 Borrar progreso guardado</button>
+    </div>
+  </section>
+
+  <!-- ============== HOW TO PLAY ============== -->
+  <section class="screen" id="screen-howto">
+    <div class="topbar">
+      <button class="btn small ghost" data-nav="start">⟵ Menú</button>
+      <div class="topbar-title">ℹ CÓMO JUGAR</div>
+      <div style="width:70px"></div>
+    </div>
+    <div class="howto-list">
+      <div class="howto-item glass"><span class="h-ic">🖐️</span><p>Arrastra las piezas desde la bandeja inferior hacia la cuadrícula de 8×8. Funciona con mouse o con el dedo.</p></div>
+      <div class="howto-item glass"><span class="h-ic">📏</span><p>Completa una fila o columna entera para que desaparezca y ganes puntos, XP y combos.</p></div>
+      <div class="howto-item glass"><span class="h-ic">🎯</span><p>Cada nivel tiene una misión financiera específica: alcanzar puntaje, completar líneas, lograr combos o usar Power-Ups.</p></div>
+      <div class="howto-item glass"><span class="h-ic">⚡</span><p>Los Power-Ups (Fintech Boost, Digital Shield, Smart Block, Liquidity, AI Move, Blockchain) te ayudan en momentos difíciles.</p></div>
+      <div class="howto-item glass"><span class="h-ic">🔒</span><p>Algunos niveles tienen bloques de "deuda" (obstáculos) que ocupan espacio permanentemente: ¡planifica alrededor de ellos!</p></div>
+      <div class="howto-item glass"><span class="h-ic">📚</span><p>Al completar cada nivel desbloqueas un concepto FinTech real en tu Academia. ¡Aprende mientras juegas!</p></div>
+    </div>
+  </section>
+
+  <!-- ============== FINAL MASTER SCREEN ============== -->
+  <section class="screen" id="screen-final">
+    <div class="fin-avatar" id="finAvatarFinal" style="width:110px; height:110px;"></div>
+    <h1 class="title-logo" style="margin-top:10px;">FINTECH LEGEND</h1>
+    <p class="overlay-quote" style="max-width:420px; margin-top:10px;">"¡Felicidades! Has completado los 75 niveles de FinTech Blocks."</p>
+    <div class="final-stats" style="margin-top:16px;">
+      <div class="final-stat glass"><div class="f-val" id="finalScore">0</div><div class="f-lbl">TOTAL SCORE</div></div>
+      <div class="final-stat glass"><div class="f-val" id="finalXP">0</div><div class="f-lbl">TOTAL XP</div></div>
+      <div class="final-stat glass"><div class="f-val" id="finalLevels">75/75</div><div class="f-lbl">NIVELES COMPLETADOS</div></div>
+      <div class="final-stat glass"><div class="f-val" id="finalConcepts">75/75</div><div class="f-lbl">CONCEPTOS DESBLOQUEADOS</div></div>
+      <div class="final-stat glass" style="grid-column:1/3;"><div class="f-val" id="finalAch">0/22</div><div class="f-lbl">LOGROS</div></div>
+    </div>
+    <div class="btn-row" style="margin-top:20px;">
+      <button class="btn gold" id="btnFinalReplay">🚀 VOLVER A JUGAR</button>
+      <button class="btn ghost" id="btnFinalAcademy">📚 FINTECH ACADEMY</button>
+    </div>
+  </section>
+
+  <!-- ============== OVERLAYS ============== -->
+  <div class="overlay" id="overlayPreintro">
+    <div class="glass overlay-card preintro-card">
+      <span class="badge" id="preIntroWorld">MUNDO 1</span>
+      <h2 id="preIntroLevelTitle">NIVEL 1</h2>
+      <div class="concept-capsule">
+        <h4>¿SABÍAS QUE...?</h4>
+        <p id="preIntroTeaser">—</p>
+      </div>
+      <p class="mission-text" id="preIntroMission" style="text-align:center;">Misión: —</p>
+      <button class="btn primary" id="btnStartLevelGo">▶ COMENZAR NIVEL</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlayComplete">
+    <div class="glass overlay-card">
+      <h2 style="color:var(--green);">LEVEL COMPLETE!</h2>
+      <div class="xp-gain" id="completeXP">+0 XP</div>
+      <div class="stars-row" id="completeStars">☆☆☆</div>
+      <p class="overlay-quote" id="completeQuote">"¡Excelente estrategia financiera!"</p>
+      <div class="concept-capsule">
+        <h4>CONCEPTO DESBLOQUEADO</h4>
+        <p id="completeConceptName" style="font-weight:800; color:var(--cyan); margin-bottom:4px;">—</p>
+        <p id="completeConceptText">—</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost small" id="btnCompleteAcademy">APRENDER MÁS</button>
+        <button class="btn primary small" id="btnCompleteNext">SIGUIENTE ⟶</button>
+      </div>
+      <button class="btn ghost small" id="btnCompleteMap">MAPA DE NIVELES</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlayFail">
+    <div class="glass overlay-card">
+      <h2 style="color:var(--gold);" id="failTitle">SIN MOVIMIENTOS</h2>
+      <div class="fin-avatar" id="finAvatarFail" style="margin:0 auto;"></div>
+      <p class="overlay-quote" id="failQuote">"No pasa nada. Analiza el tablero y prueba otra estrategia."</p>
+      <div class="btn-row">
+        <button class="btn primary small" id="btnFailRetry">🔄 REINTENTAR</button>
+        <button class="btn ghost small" id="btnFailMap">MAPA DE NIVELES</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- concept detail modal -->
+  <div class="modal" id="modalConcept">
+    <div class="glass modal-card">
+      <h3 id="modalConceptName" style="color:var(--cyan);">—</h3>
+      <p id="modalConceptText" style="font-size:0.9rem; line-height:1.5; color:#dbe6ff;">—</p>
+      <button class="btn ghost small" id="btnCloseModal" style="align-self:center;">CERRAR</button>
+    </div>
+  </div>
+
+  <!-- achievement toast -->
+  <div class="toast glass" id="achToast">
+    <span class="t-ic" id="toastIcon">🏆</span>
+    <div><div class="t-title">LOGRO DESBLOQUEADO</div><div class="t-name" id="toastName">—</div></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ============================================================
+   MOBILE / TOUCH HARDENING (iOS Safari + Android Chrome)
+   ============================================================ */
+(function mobileHardening(){
+  /* real viewport height (fixes iOS Safari's dynamic address bar shrinking 100vh) */
+  function setVH(){
+    document.documentElement.style.setProperty('--vh', (window.innerHeight*0.01)+'px');
+  }
+  setVH();
+  window.addEventListener('resize', setVH);
+  window.addEventListener('orientationchange', setVH);
+  if(window.visualViewport){ window.visualViewport.addEventListener('resize', setVH); }
+
+  /* iOS Safari still allows pinch-zoom via the gesture* events even with user-scalable=no */
+  document.addEventListener('gesturestart', e=>e.preventDefault());
+  document.addEventListener('gesturechange', e=>e.preventDefault());
+
+  /* block the double-tap-to-zoom some mobile browsers still trigger */
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', function(e){
+    const now = (typeof performance!=='undefined' && performance.now) ? performance.now() : new Date().getTime();
+    if(now - lastTouchEnd <= 350) e.preventDefault();
+    lastTouchEnd = now;
+  }, {passive:false});
+
+  /* block long-press context menu / callout so it never interrupts a drag */
+  document.addEventListener('contextmenu', e=>e.preventDefault());
+
+  /* unlock audio + speech synthesis on the very first touch/click anywhere (iOS requirement) */
+  function unlockAudioOnce(){
+    ensureAudio();
+    if('speechSynthesis' in window){
+      try{
+        const warm = new SpeechSynthesisUtterance('');
+        warm.volume = 0;
+        window.speechSynthesis.speak(warm);
+      }catch(e){ /* ignore */ }
+    }
+    document.removeEventListener('pointerdown', unlockAudioOnce);
+    document.removeEventListener('touchstart', unlockAudioOnce);
+  }
+  document.addEventListener('pointerdown', unlockAudioOnce, {once:true, passive:true});
+  document.addEventListener('touchstart', unlockAudioOnce, {once:true, passive:true});
+})();
+/* ============================================================
+   CONFIGURATION
+   ============================================================ */
+const GAME_NAME = "FINTECH BLOCKS";
+const BOARD_SIZE = 8;
+const TRAY_SIZE = 3;
+const SAVE_KEY = 'fintechBlocksSave_v1';
+document.getElementById('gameTitle').textContent = GAME_NAME;
+document.title = GAME_NAME + " — Construye. Aprende. Invierte. Evoluciona.";
+
+const PALETTE = ['#2f80ff','#00c2e0','#00e676','#ffd54a','#a855f7','#ff6b8b','#22d3ee','#4dd08a'];
+
+const SHAPES = {
+  single:[[0,0]],
+  domH2:[[0,0],[0,1]],
+  domV2:[[0,0],[1,0]],
+  triH3:[[0,0],[0,1],[0,2]],
+  triV3:[[0,0],[1,0],[2,0]],
+  sq2:[[0,0],[0,1],[1,0],[1,1]],
+  lA:[[0,0],[1,0],[1,1]],
+  lB:[[0,0],[0,1],[1,0]],
+  lC:[[0,1],[1,0],[1,1]],
+  lD:[[0,0],[0,1],[1,1]],
+  iH4:[[0,0],[0,1],[0,2],[0,3]],
+  iV4:[[0,0],[1,0],[2,0],[3,0]],
+  tShape:[[0,0],[0,1],[0,2],[1,1]],
+  lBig1:[[0,0],[1,0],[2,0],[2,1]],
+  lBig2:[[0,1],[1,1],[2,1],[2,0]],
+  sShape:[[0,1],[0,2],[1,0],[1,1]],
+  zShape:[[0,0],[0,1],[1,1],[1,2]],
+  plus:[[0,1],[1,0],[1,1],[1,2],[2,1]],
+  pShape:[[0,0],[0,1],[1,0],[1,1],[2,0]],
+  corner5:[[0,0],[0,1],[0,2],[1,0],[2,0]],
+  iH5:[[0,0],[0,1],[0,2],[0,3],[0,4]],
+  iV5:[[0,0],[1,0],[2,0],[3,0],[4,0]],
+  rect2x3:[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],
+  stair6:[[0,0],[0,1],[1,1],[1,2],[2,2],[2,3]]
+};
+const TIERS = [
+  ['single','domH2','domV2','triH3','triV3','sq2'],
+  ['lA','lB','lC','lD'],
+  ['iH4','iV4','tShape'],
+  ['lBig1','lBig2','sShape','zShape'],
+  ['plus','pShape','corner5'],
+  ['iH5','iV5','rect2x3','stair6']
+];
+function poolForTier(t){
+  let pool=[];
+  for(let i=0;i<Math.min(t,TIERS.length);i++) pool=pool.concat(TIERS[i]);
+  return pool;
+}
+
+/* ============================================================
+   FINTECH KNOWLEDGE (50 conceptos)
+   ============================================================ */
+const CONCEPTS = [
+  "Dinero","Ahorro","Ingresos","Gastos","Presupuesto","Cuenta bancaria","Tarjeta","Pago digital","Meta financiera","Primer reto financiero",
+  "Crédito","Préstamos","Interés","Interés compuesto","Deuda","Riesgo","Liquidez","Rentabilidad","Inversión","Diversificación",
+  "FinTech","Banca digital","Digital Wallet","Payment Gateway","Open Banking","API financiera","KYC","AML","RegTech","Embedded Finance",
+  "Blockchain","Bitcoin","Criptomonedas","Token","Tokenización","Smart Contract","DeFi","Stablecoin","CBDC","Digital Assets",
+  "WealthTech","Robo-Advisors","IA Financiera","Big Data","Ciberseguridad","Fraude Digital","Finanzas Predictivas","Economía Digital","FinTech Global","FINTECH MASTER",
+  "Finanzas Sostenibles","Inversión ESG","Inversión de Impacto","Inclusión Financiera","Microfinanzas","Neobanco","Súper App Financiera","Crowdfunding","Crowdlending","Buy Now Pay Later","Score Crediticio Alternativo","Interoperabilidad Financiera","Campeón Financiero Global",
+  "IA Generativa Financiera","Computación Cuántica Financiera","Identidad Digital","Biometría Financiera","Finanzas Conversacionales","Economía Tokenizada","Metaverso Financiero","Finanzas Autónomas","Huella Financiera Sostenible","Regulación FinTech Global","Educación Financiera Global","FINTECH LEGEND"
+];
+const KNOWLEDGE = {
+  "Dinero":"El dinero es un medio de intercambio que usamos para comprar bienes y servicios. Su valor depende de la confianza que la sociedad deposita en él.",
+  "Ahorro":"Ahorrar es guardar una parte del dinero que recibes en lugar de gastarlo todo, para usarlo en el futuro o ante imprevistos.",
+  "Ingresos":"Los ingresos son todo el dinero que recibes, ya sea por trabajo, negocios o inversiones.",
+  "Gastos":"Los gastos son el dinero que utilizas para pagar bienes, servicios o compromisos financieros.",
+  "Presupuesto":"Un presupuesto es un plan que organiza tus ingresos y gastos para que puedas alcanzar tus metas financieras.",
+  "Cuenta bancaria":"Una cuenta bancaria es un espacio digital en un banco donde guardas, envías y recibes dinero de forma segura.",
+  "Tarjeta":"Las tarjetas (débito o crédito) son instrumentos que permiten pagar sin usar efectivo, conectadas a tu cuenta o a una línea de crédito.",
+  "Pago digital":"Un pago digital es una transacción de dinero realizada electrónicamente, sin billetes ni monedas físicas.",
+  "Meta financiera":"Una meta financiera es un objetivo claro de ahorro o inversión, como comprar algo importante o construir un fondo de emergencia.",
+  "Primer reto financiero":"Tu primer reto financiero combina todo lo aprendido: ahorrar, gastar con cabeza y alcanzar una meta con disciplina.",
+  "Crédito":"El crédito es dinero que una institución te presta hoy, confiando en que lo devolverás en el futuro, generalmente con intereses.",
+  "Préstamos":"Un préstamo es una cantidad de dinero que pides prestada y te comprometes a devolver en cuotas, con interés incluido.",
+  "Interés":"El interés es el costo de pedir dinero prestado, o la ganancia que recibes por prestarlo o invertirlo.",
+  "Interés compuesto":"El interés compuesto ocurre cuando ganas intereses sobre los intereses ya generados, haciendo que tu dinero crezca cada vez más rápido.",
+  "Deuda":"La deuda es el dinero que debes a alguien más. Manejarla bien es clave para tu salud financiera.",
+  "Riesgo":"El riesgo financiero es la posibilidad de perder parte o todo el dinero invertido; a mayor riesgo, suele haber mayor ganancia potencial.",
+  "Liquidez":"La liquidez es la facilidad con la que un activo puede convertirse en dinero en efectivo rápidamente.",
+  "Rentabilidad":"La rentabilidad mide cuánta ganancia genera una inversión en relación con el dinero invertido.",
+  "Inversión":"Invertir es destinar dinero a un proyecto o activo con la expectativa de obtener una ganancia futura.",
+  "Diversificación":"Diversificar es repartir tu dinero entre varias inversiones distintas para reducir el riesgo total.",
+  "FinTech":"FinTech combina 'finanzas' y 'tecnología': empresas que usan innovación digital para ofrecer servicios financieros más rápidos y accesibles.",
+  "Banca digital":"La banca digital permite realizar todas tus operaciones bancarias desde una app, sin necesidad de ir a una sucursal física.",
+  "Digital Wallet":"Una billetera digital (Digital Wallet) guarda tu dinero, tarjetas y datos de pago en tu teléfono para pagar fácilmente.",
+  "Payment Gateway":"Un Payment Gateway es la tecnología que conecta de forma segura una tienda online con el banco para procesar un pago.",
+  "Open Banking":"Open Banking permite que, con tu permiso, distintas apps financieras compartan tus datos bancarios para ofrecerte mejores servicios.",
+  "API financiera":"Una API financiera es un puente digital que permite que dos sistemas, como tu banco y una app, se comuniquen entre sí.",
+  "KYC":"KYC (Know Your Customer) es el proceso que usan bancos y FinTech para verificar la identidad de sus clientes y prevenir fraudes.",
+  "AML":"AML (Anti-Money Laundering) son las reglas y sistemas que detectan y previenen el lavado de dinero en el sistema financiero.",
+  "RegTech":"RegTech usa tecnología para ayudar a las empresas financieras a cumplir con leyes y regulaciones de forma más eficiente.",
+  "Embedded Finance":"Embedded Finance es cuando servicios financieros, como pagos o créditos, se integran directamente dentro de apps que no son bancos.",
+  "Blockchain":"Blockchain es una tecnología de registro distribuido que guarda información de forma verificable, transparente y resistente a modificaciones.",
+  "Bitcoin":"Bitcoin fue la primera criptomoneda, creada para funcionar como dinero digital descentralizado, sin depender de un banco central.",
+  "Criptomonedas":"Las criptomonedas son monedas digitales que usan criptografía y blockchain para funcionar sin necesidad de un intermediario central.",
+  "Token":"Un token es una unidad digital de valor creada sobre una blockchain, que puede representar dinero, un activo o un derecho.",
+  "Tokenización":"Tokenizar es convertir un activo real, como una propiedad o una obra de arte, en tokens digitales que se pueden negociar fácilmente.",
+  "Smart Contract":"Un Smart Contract es un programa que ejecuta automáticamente un acuerdo cuando se cumplen ciertas condiciones, sin intermediarios.",
+  "DeFi":"DeFi (Finanzas Descentralizadas) son servicios financieros —préstamos, ahorros, intercambios— que funcionan en blockchain sin bancos tradicionales.",
+  "Stablecoin":"Una stablecoin es una criptomoneda diseñada para mantener un valor estable, normalmente vinculada a una moneda como el dólar.",
+  "CBDC":"Una CBDC es una moneda digital emitida y respaldada oficialmente por el banco central de un país.",
+  "Digital Assets":"Los activos digitales son bienes de valor que existen en formato digital, como criptomonedas, tokens o propiedades tokenizadas.",
+  "WealthTech":"WealthTech usa tecnología para hacer más accesible la gestión de patrimonio e inversiones, antes reservada a pocos.",
+  "Robo-Advisors":"Los Robo-Advisors son plataformas que usan algoritmos para recomendar y gestionar inversiones automáticamente, con poca intervención humana.",
+  "IA Financiera":"La Inteligencia Artificial financiera analiza enormes cantidades de datos para predecir riesgos, detectar fraudes y personalizar servicios.",
+  "Big Data":"El Big Data financiero es el análisis de enormes volúmenes de información para tomar mejores decisiones de negocio e inversión.",
+  "Ciberseguridad":"La ciberseguridad protege los sistemas financieros digitales de ataques, robos de datos y accesos no autorizados.",
+  "Fraude Digital":"El fraude digital son engaños diseñados para robar dinero o datos financieros por medios electrónicos; estar alerta es tu mejor defensa.",
+  "Finanzas Predictivas":"Las finanzas predictivas usan modelos de datos e IA para anticipar tendencias del mercado y comportamientos financieros futuros.",
+  "Economía Digital":"La economía digital es el conjunto de actividades económicas que dependen de tecnologías digitales e internet.",
+  "FinTech Global":"El ecosistema FinTech global conecta innovadores financieros de todo el mundo, transformando cómo las personas usan el dinero.",
+  "FINTECH MASTER":"¡Has dominado los fundamentos, la inversión, la tecnología financiera y el futuro digital del dinero! Eres un verdadero FINTECH MASTER.",
+  "Finanzas Sostenibles":"Las finanzas sostenibles buscan generar retorno económico mientras cuidan el impacto ambiental y social de cada inversión.",
+  "Inversión ESG":"ESG significa Ambiental, Social y de Gobernanza: son criterios que evalúan qué tan responsable es una empresa además de qué tan rentable.",
+  "Inversión de Impacto":"La inversión de impacto busca, a propósito, generar un beneficio social o ambiental medible junto con una ganancia financiera.",
+  "Inclusión Financiera":"La inclusión financiera busca que todas las personas, incluso las que no tienen banco, puedan acceder a servicios financieros básicos.",
+  "Microfinanzas":"Las microfinanzas ofrecen préstamos y servicios financieros pequeños a personas y negocios que normalmente no calificarían en un banco tradicional.",
+  "Neobanco":"Un neobanco es un banco 100% digital, sin sucursales físicas, que ofrece cuentas y servicios financieros solo desde una app.",
+  "Súper App Financiera":"Una súper app financiera combina banca, pagos, inversión y más servicios dentro de una sola aplicación.",
+  "Crowdfunding":"El crowdfunding es financiar un proyecto reuniendo pequeñas aportaciones de muchas personas, generalmente a través de una plataforma online.",
+  "Crowdlending":"El crowdlending conecta directamente a personas que quieren prestar dinero con personas o empresas que necesitan un préstamo, sin pasar por un banco tradicional.",
+  "Buy Now Pay Later":"Buy Now Pay Later (compra ahora, paga después) permite comprar algo hoy y pagarlo en cuotas, muchas veces sin intereses si pagas a tiempo.",
+  "Score Crediticio Alternativo":"El score crediticio alternativo usa datos no tradicionales, como pagos de servicios o comportamiento digital, para evaluar si alguien es buen pagador.",
+  "Interoperabilidad Financiera":"La interoperabilidad financiera permite que distintos bancos, billeteras y plataformas se conecten entre sí para mover dinero sin fricciones.",
+  "Campeón Financiero Global":"Dominar las finanzas sostenibles, la inclusión financiera y la interoperabilidad te convierte en un verdadero Campeón Financiero Global.",
+  "IA Generativa Financiera":"La IA generativa financiera puede crear reportes, explicar inversiones o responder dudas financieras usando lenguaje natural, como un asesor disponible 24/7.",
+  "Computación Cuántica Financiera":"La computación cuántica podría resolver, en segundos, cálculos financieros complejos que a una computadora normal le tomarían años.",
+  "Identidad Digital":"Tu identidad digital es el conjunto de datos que te representan online y que usan bancos y FinTech para verificar quién eres de forma segura.",
+  "Biometría Financiera":"La biometría financiera usa huellas, rostro o voz para autorizar pagos y accesos, en lugar de contraseñas tradicionales.",
+  "Finanzas Conversacionales":"Las finanzas conversacionales permiten hacer transferencias, consultar saldos o invertir simplemente hablando o escribiendo con un asistente virtual.",
+  "Economía Tokenizada":"En una economía tokenizada, activos reales como propiedades, arte o acciones se representan digitalmente en pequeñas fracciones negociables.",
+  "Metaverso Financiero":"El metaverso financiero explora cómo bancos, pagos e inversiones podrían funcionar dentro de mundos virtuales inmersivos.",
+  "Finanzas Autónomas":"Las finanzas autónomas usan IA para ahorrar, pagar facturas o invertir automáticamente por ti, según tus metas y reglas.",
+  "Huella Financiera Sostenible":"Tu huella financiera sostenible mide el impacto ambiental y social de en qué gastas e inviertes tu dinero.",
+  "Regulación FinTech Global":"La regulación FinTech global busca crear reglas comunes entre países para que la innovación financiera sea segura en todo el mundo.",
+  "Educación Financiera Global":"La educación financiera global busca que personas de cualquier país y edad entiendan cómo manejar su dinero con confianza.",
+  "FINTECH LEGEND":"¡Lo lograste! Dominaste las finanzas sostenibles, la identidad digital, la IA financiera y el futuro absoluto del dinero. Eres una auténtica FINTECH LEGEND."
+};
+const TEASERS = {
+  "Dinero":"el dinero no siempre fue de papel: antes usábamos sal, conchas o metales.",
+  "Ahorro":"ahorrar solo el 10% de tus ingresos cada mes puede cambiar tu futuro financiero.",
+  "Ingresos":"tener más de una fuente de ingresos reduce tu riesgo financiero.",
+  "Gastos":"anotar tus gastos durante una semana revela patrones sorprendentes.",
+  "Presupuesto":"la regla 50/30/20 divide tu dinero en necesidades, deseos y ahorro.",
+  "Cuenta bancaria":"tu cuenta bancaria digital puede moverse contigo a cualquier parte del mundo.",
+  "Tarjeta":"una tarjeta de crédito bien usada puede mejorar tu historial financiero.",
+  "Pago digital":"cada vez más países se mueven hacia sociedades sin efectivo.",
+  "Meta financiera":"escribir una meta financiera aumenta muchísimo la probabilidad de lograrla.",
+  "Primer reto financiero":"combinar varias buenas decisiones pequeñas genera grandes resultados.",
+  "Crédito":"tu historial de crédito es como tu reputación financiera.",
+  "Préstamos":"comparar tasas antes de pedir un préstamo puede ahorrarte mucho dinero.",
+  "Interés":"un interés de solo 1% mensual equivale a casi 12.7% anual.",
+  "Interés compuesto":"Einstein lo llamó 'la fuerza más poderosa del universo'.",
+  "Deuda":"no toda deuda es mala: una deuda que genera ingresos puede ser una herramienta.",
+  "Riesgo":"diversificar tus inversiones reduce el riesgo sin eliminar la ganancia.",
+  "Liquidez":"el efectivo es el activo más líquido que existe.",
+  "Rentabilidad":"una alta rentabilidad casi siempre viene acompañada de mayor riesgo.",
+  "Inversión":"invertir pequeñas cantidades desde joven puede superar a invertir grandes sumas tarde.",
+  "Diversificación":"'no pongas todos los huevos en una sola canasta' resume esta idea perfectamente.",
+  "FinTech":"hoy existen miles de empresas FinTech transformando cómo usamos el dinero.",
+  "Banca digital":"algunos bancos digitales no tienen ni una sola sucursal física.",
+  "Digital Wallet":"tu teléfono puede reemplazar por completo tu cartera física.",
+  "Payment Gateway":"cada compra online pasa por un Payment Gateway en cuestión de segundos.",
+  "Open Banking":"Open Banking te da más control sobre tus propios datos financieros.",
+  "API financiera":"las APIs conectan miles de apps financieras entre sí, en silencio, todo el tiempo.",
+  "KYC":"el KYC ayuda a proteger tu identidad y prevenir fraudes financieros.",
+  "AML":"los sistemas AML analizan millones de transacciones para detectar dinero ilegal.",
+  "RegTech":"RegTech reduce errores humanos en el cumplimiento de normas financieras.",
+  "Embedded Finance":"podrías obtener un crédito directamente dentro de tu app de compras favorita.",
+  "Blockchain":"una blockchain puede tener copias del mismo registro en miles de computadoras.",
+  "Bitcoin":"solo existirán 21 millones de bitcoins en toda la historia.",
+  "Criptomonedas":"existen miles de criptomonedas distintas con propósitos muy diferentes.",
+  "Token":"un token puede representar desde dinero hasta la propiedad de una obra de arte.",
+  "Tokenización":"la tokenización podría permitirte invertir en una fracción de un edificio.",
+  "Smart Contract":"un smart contract se ejecuta solo, sin abogados ni intermediarios.",
+  "DeFi":"DeFi busca ofrecer servicios bancarios a cualquiera con conexión a internet.",
+  "Stablecoin":"las stablecoins buscan combinar la estabilidad del dólar con la tecnología blockchain.",
+  "CBDC":"varios países ya están probando sus propias monedas digitales oficiales.",
+  "Digital Assets":"los activos digitales están creando una nueva clase de inversión completa.",
+  "WealthTech":"WealthTech democratiza herramientas que antes solo tenían los muy ricos.",
+  "Robo-Advisors":"un Robo-Advisor puede armar tu portafolio de inversión en minutos.",
+  "IA Financiera":"la IA puede detectar un fraude en milisegundos, antes de que ocurra.",
+  "Big Data":"los bancos analizan billones de datos para entender mejor a sus clientes.",
+  "Ciberseguridad":"un solo clic descuidado puede comprometer toda tu seguridad financiera.",
+  "Fraude Digital":"nunca compartas tus claves financieras, ni con quien dice ser tu banco.",
+  "Finanzas Predictivas":"algunos modelos predicen movimientos del mercado con datos en tiempo real.",
+  "Economía Digital":"la economía digital ya representa una parte enorme del PIB mundial.",
+  "FinTech Global":"una FinTech puede nacer en un país y transformar las finanzas de otro.",
+  "FINTECH MASTER":"¡has recorrido todo el camino desde el dinero básico hasta el futuro financiero!",
+  "Finanzas Sostenibles":"cada vez más inversionistas exigen que su dinero también cuide al planeta.",
+  "Inversión ESG":"una empresa puede ser muy rentable y aun así tener un puntaje ESG bajo.",
+  "Inversión de Impacto":"algunas inversiones de impacto miden su éxito en árboles plantados o empleos creados, no solo en dinero.",
+  "Inclusión Financiera":"miles de millones de personas en el mundo todavía no tienen una cuenta bancaria.",
+  "Microfinanzas":"un microcrédito de pocos dólares puede ayudar a iniciar un negocio familiar.",
+  "Neobanco":"algunos neobancos abren una cuenta completa en menos de 5 minutos.",
+  "Súper App Financiera":"en algunos países, una sola súper app reemplaza a decenas de aplicaciones distintas.",
+  "Crowdfunding":"algunos productos famosos nacieron gracias a campañas de crowdfunding, antes de existir en tiendas.",
+  "Crowdlending":"en el crowdlending, tú puedes ser el 'banco' que le presta a alguien más.",
+  "Buy Now Pay Later":"usado sin cuidado, el 'compra ahora paga después' puede convertirse rápido en deuda.",
+  "Score Crediticio Alternativo":"gracias a los datos alternativos, personas sin historial bancario también pueden acceder a crédito.",
+  "Interoperabilidad Financiera":"gracias a la interoperabilidad, puedes enviar dinero entre apps y bancos distintos casi al instante.",
+  "Campeón Financiero Global":"combinar rentabilidad con impacto social es el gran reto de las finanzas del futuro.",
+  "IA Generativa Financiera":"algunas apps financieras ya usan IA generativa para explicarte tus propios gastos en segundos.",
+  "Computación Cuántica Financiera":"los bancos ya experimentan con computación cuántica para optimizar portafolios de inversión.",
+  "Identidad Digital":"una identidad digital robada puede usarse para abrir cuentas o pedir créditos a tu nombre.",
+  "Biometría Financiera":"tu huella digital o tu rostro pueden ser hoy la 'clave' de tu cuenta bancaria.",
+  "Finanzas Conversacionales":"pronto podrías invertir tus ahorros solo con un mensaje de voz a tu app bancaria.",
+  "Economía Tokenizada":"gracias a la tokenización, podrías ser dueño de una fracción de un rascacielos.",
+  "Metaverso Financiero":"ya existen bancos experimentando con sucursales dentro de mundos virtuales.",
+  "Finanzas Autónomas":"un sistema de finanzas autónomas podría mover tu dinero al mejor lugar sin que tú lo pidas cada vez.",
+  "Huella Financiera Sostenible":"algunas apps ya te muestran cuánto CO2 genera indirectamente cada compra que haces.",
+  "Regulación FinTech Global":"una misma FinTech puede necesitar cumplir reglas distintas en cada país donde opera.",
+  "Educación Financiera Global":"estudios muestran que la educación financiera temprana mejora las decisiones de dinero durante toda la vida.",
+  "FINTECH LEGEND":"cada leyenda financiera comenzó, igual que tú, aprendiendo un concepto a la vez."
+};
+
+/* ============================================================
+   LEVEL SYSTEM
+   ============================================================ */
+const WORLD_SIZES = [10,10,10,10,10,13,12];
+function worldInfoForLevel(n){
+  let acc=0;
+  for(let w=0; w<WORLD_SIZES.length; w++){
+    if(n<=acc+WORLD_SIZES[w]) return {world:w+1, idxInWorld:n-acc, worldSize:WORLD_SIZES[w]};
+    acc+=WORLD_SIZES[w];
+  }
+  const lastIdx=WORLD_SIZES.length-1;
+  return {world:WORLD_SIZES.length, idxInWorld:WORLD_SIZES[lastIdx], worldSize:WORLD_SIZES[lastIdx]};
+}
+function buildLevelDef(n){
+  const {world, idxInWorld, worldSize} = worldInfoForLevel(n);
+  const isBoss = idxInWorld===worldSize;
+  const concept = CONCEPTS[n-1];
+  const tierMax = Math.min(world,6);
+  const obstacles = world<=1 ? 0 : Math.min(14, (world-2)*2 + Math.floor(idxInWorld/3) + (world>=6?3:0));
+  const missionTypeOrder=['score','lines','combo','blocks','moves','powerup'];
+  let missionType = missionTypeOrder[(n-1)%missionTypeOrder.length];
+  if(n<9 && missionType==='powerup') missionType='blocks';
+  if(isBoss) missionType='boss';
+  const scoreTarget = 250 + n*55;
+  const linesTarget = 3 + Math.floor(n/7);
+  const comboTarget = Math.min(7, 2 + Math.floor(n/13));
+  const blocksTarget = 18 + n*3;
+  const moveLimit = (missionType==='moves'||isBoss) ? Math.max(12, 34-Math.floor(n/2)) : null;
+  let timeLimit = null;
+  if(world===5) timeLimit = Math.max(70, 210-idxInWorld*14);
+  else if(world===6) timeLimit = Math.max(60, 190-idxInWorld*10);
+  else if(world===7) timeLimit = Math.max(50, 170-idxInWorld*10);
+  let missionText;
+  switch(missionType){
+    case 'score': missionText = `Alcanza ${scoreTarget} puntos`; break;
+    case 'lines': missionText = `Completa ${linesTarget} líneas`; break;
+    case 'combo': missionText = `Consigue un combo x${comboTarget} (varias líneas a la vez)`; break;
+    case 'blocks': missionText = `Elimina ${blocksTarget} bloques del tablero`; break;
+    case 'moves': missionText = `Completa ${linesTarget} líneas en máximo ${moveLimit} movimientos`; break;
+    case 'powerup': missionText = `Usa un Power-Up y completa ${linesTarget} líneas`; break;
+    case 'boss': missionText = `Reto financiero: alcanza ${scoreTarget} puntos y completa ${linesTarget} líneas`; break;
+  }
+  return {id:n, world, idxInWorld, isBoss, concept, tierMax, obstacles, missionType, missionText,
+    scoreTarget, linesTarget, comboTarget, blocksTarget, moveLimit, timeLimit,
+    knowledge:KNOWLEDGE[concept], teaser:TEASERS[concept],
+    star2:Math.round(scoreTarget*1.4), star3:Math.round(scoreTarget*2.0)};
+}
+const LEVELS = [];
+const TOTAL_LEVELS = WORLD_SIZES.reduce((a,b)=>a+b,0);
+for(let i=1;i<=TOTAL_LEVELS;i++) LEVELS.push(buildLevelDef(i));
+const WORLD_NAMES = ["FUNDAMENTOS FINANCIEROS","FINANZAS INTELIGENTES","FINTECH","BLOCKCHAIN & DIGITAL ASSETS","FUTURO FINANCIERO","FINANZAS SOSTENIBLES Y GLOBALES","FRONTERA FINTECH: EL MAÑANA DEL DINERO"];
+const WORLD_ICONS = ["💰","📈","📱","⛓️","🚀","🌍","🧠"];
+
+/* ============================================================
+   PLAYER XP LEVELS
+   ============================================================ */
+const PLAYER_TITLES = [
+  {min:0, name:"Financial Rookie"},
+  {min:500, name:"Money Explorer"},
+  {min:1500, name:"FinTech Learner"},
+  {min:3000, name:"Digital Strategist"},
+  {min:5000, name:"FinTech Expert"},
+  {min:8000, name:"Financial Master"}
+];
+function playerTitleFor(xp){
+  let t = PLAYER_TITLES[0];
+  for(const p of PLAYER_TITLES) if(xp>=p.min) t=p;
+  return t;
+}
+
+/* ============================================================
+   ACHIEVEMENTS
+   ============================================================ */
+const ACHIEVEMENTS = [
+  {id:'a1', icon:'🌱', name:'Money Rookie', desc:'Completa el nivel 1', check:s=>s.levelCompleted[1]},
+  {id:'a2', icon:'💼', name:'First Investment', desc:'Completa el nivel 10', check:s=>s.levelCompleted[10]},
+  {id:'a3', icon:'🧭', name:'FinTech Explorer', desc:'Completa el nivel 20', check:s=>s.levelCompleted[20]},
+  {id:'a4', icon:'⛓️', name:'Blockchain Master', desc:'Completa el nivel 40', check:s=>s.levelCompleted[40]},
+  {id:'a5', icon:'🏆', name:'FinTech Master', desc:'Completa el nivel 50', check:s=>s.levelCompleted[50]},
+  {id:'a6', icon:'🤖', name:'AI Strategist', desc:'Consigue 10 combos', check:s=>s.totalCombosAchieved>=10},
+  {id:'a7', icon:'💎', name:'Financial Genius', desc:'Obtén 3 estrellas en 10 niveles', check:s=>Object.values(s.levelStars).filter(v=>v===3).length>=10},
+  {id:'a8', icon:'📊', name:'Budget Boss', desc:'Obtén 3 estrellas en el nivel 5', check:s=>s.levelStars[5]===3},
+  {id:'a9', icon:'📈', name:'Interest Insider', desc:'Completa el nivel 15', check:s=>s.levelCompleted[15]},
+  {id:'a10', icon:'₿', name:'Crypto Curious', desc:'Completa el nivel 32', check:s=>s.levelCompleted[32]},
+  {id:'a11', icon:'🌊', name:'DeFi Diver', desc:'Completa el nivel 37', check:s=>s.levelCompleted[37]},
+  {id:'a12', icon:'⚡', name:'Power Player', desc:'Usa 10 Power-Ups', check:s=>s.powerupsUsedTotal>=10},
+  {id:'a13', icon:'🔥', name:'Combo King', desc:'Logra un mega combo (3+ líneas a la vez)', check:s=>s.megaCombos>=1},
+  {id:'a14', icon:'💰', name:'High Roller', desc:'Alcanza 80,000 puntos totales', check:s=>s.totalScore>=80000},
+  {id:'a15', icon:'🏃', name:'Speed Trader', desc:'Completa un nivel usando menos de 10 movimientos', check:s=>s.speedClearAchieved},
+  {id:'a16', icon:'👑', name:'Perfect Portfolio', desc:'Obtén 3 estrellas en 25 niveles', check:s=>Object.values(s.levelStars).filter(v=>v===3).length>=25},
+  {id:'a17', icon:'🌐', name:'World Conqueror', desc:'Desbloquea los 7 mundos', check:s=>s.unlockedLevels>=64},
+  {id:'a18', icon:'🎓', name:'Academia Completa', desc:'Desbloquea los 75 conceptos FinTech', check:s=>Object.keys(s.conceptsUnlocked).length>=75},
+  {id:'a19', icon:'🌍', name:'Global Finance Champion', desc:'Completa el nivel 63 (jefe del Mundo 6)', check:s=>s.levelCompleted[63]},
+  {id:'a20', icon:'🧠', name:'AI Pioneer', desc:'Completa el nivel 64 (IA Generativa Financiera)', check:s=>s.levelCompleted[64]},
+  {id:'a21', icon:'💠', name:'Portfolio Legendario', desc:'Obtén 3 estrellas en 50 niveles', check:s=>Object.values(s.levelStars).filter(v=>v===3).length>=50},
+  {id:'a22', icon:'👑✨', name:'FinTech Legend', desc:'Completa los 75 niveles', check:s=>s.levelCompleted[75]}
+];
+
+/* ============================================================
+   GAME STATE
+   ============================================================ */
+let state = {
+  score:0, highScore:0, totalScore:0, xp:0, totalXP:0,
+  combo:0, comboMax:0,
+  currentLevel:1,
+  unlockedLevels:1,
+  levelStars:{}, levelCompleted:{}, conceptsUnlocked:{},
+  achievements:{},
+  totalCombosAchieved:0, megaCombos:0, speedClearAchieved:false,
+  powerups:{boost:1, shield:0, smart:0, liquidity:0, aimove:0, blockchain:0},
+  powerupsUnlocked:{boost:false, shield:false, smart:false, liquidity:false, aimove:false, blockchain:false},
+  powerupsUsedTotal:0,
+  settings:{sound:true, voice:true, music:false}
+};
+let runtime = {
+  board:[], colors:[], tray:[], activePieceIndex:null,
+  movesUsed:0, linesClearedThisLevel:0, blocksClearedThisLevel:0,
+  comboMaxThisLevel:0, powerupsUsedThisLevel:0,
+  levelDef:null, timeRemaining:0, timerHandle:null,
+  activePowerupMode:null, liquiditySelection:[],
+  dragging:false, dragPieceIndex:null, dragEl:null, dragShape:null, dragColor:null,
+  lastPointer:{x:0,y:0}
+};
+
+/* ============================================================
+   LOCAL STORAGE
+   ============================================================ */
+function saveGame(){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){ /* storage unavailable */ }
+}
+function loadGame(){
+  try{
+    const raw = localStorage.getItem(SAVE_KEY);
+    if(raw){
+      const loaded = JSON.parse(raw);
+      state = Object.assign(state, loaded);
+    }
+  }catch(e){ /* ignore corrupt save */ }
+}
+loadGame();
+
+/* ============================================================
+   AUDIO ENGINE (Web Audio API — synthesized, no external files)
+   ============================================================ */
+let actx = null;
+function ensureAudio(){
+  if(!actx){
+    try{ actx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ actx=null; }
+  }
+  if(actx && actx.state==='suspended') actx.resume();
+}
+function tone(freq, dur, type, gainVal, delay){
+  if(!state.settings.sound || !actx) return;
+  const t0 = actx.currentTime + (delay||0);
+  const osc = actx.createOscillator();
+  const gain = actx.createGain();
+  osc.type = type||'sine';
+  osc.frequency.setValueAtTime(freq, t0);
+  gain.gain.setValueAtTime(0, t0);
+  gain.gain.linearRampToValueAtTime(gainVal||0.15, t0+0.01);
+  gain.gain.exponentialRampToValueAtTime(0.001, t0+dur);
+  osc.connect(gain); gain.connect(actx.destination);
+  osc.start(t0); osc.stop(t0+dur+0.02);
+}
+const SFX = {
+  place(){ tone(320,0.09,'square',0.12); },
+  lineClear(){ tone(520,0.12,'triangle',0.16); tone(780,0.14,'triangle',0.12,0.06); },
+  combo(){ [440,660,880].forEach((f,i)=>tone(f,0.18,'sawtooth',0.13,i*0.06)); },
+  megaCombo(){ [440,660,880,1100].forEach((f,i)=>tone(f,0.22,'sawtooth',0.15,i*0.05)); },
+  levelComplete(){ [523,659,784,1047].forEach((f,i)=>tone(f,0.3,'triangle',0.16,i*0.12)); },
+  error(){ tone(140,0.22,'sawtooth',0.14); },
+  unlock(){ [660,880,1320].forEach((f,i)=>tone(f,0.16,'sine',0.14,i*0.08)); },
+  star(){ tone(1046,0.16,'sine',0.15); },
+  powerup(){ tone(200,0.08,'square',0.1); tone(500,0.1,'square',0.1,0.05); },
+  level50(){ [392,523,659,784,1047,1318].forEach((f,i)=>tone(f,0.35,'triangle',0.18,i*0.14)); }
+};
+let musicHandle = null;
+function startMusic(){
+  if(!state.settings.music) return;
+  ensureAudio();
+  if(!actx || musicHandle) return;
+  const notes = [220,261,293,329,349,392,440];
+  let i=0;
+  musicHandle = setInterval(()=>{
+    if(!state.settings.music){ stopMusic(); return; }
+    const f = notes[i%notes.length] * (Math.random()>0.7?2:1);
+    tone(f, 0.7, 'sine', 0.035);
+    i++;
+  }, 900);
+}
+function stopMusic(){ if(musicHandle){ clearInterval(musicHandle); musicHandle=null; } }
+
+/* ============================================================
+   VOICE ENGINE (Web Speech API)
+   ============================================================ */
+let cachedVoices = [];
+function refreshVoiceList(){
+  if('speechSynthesis' in window){
+    try{ cachedVoices = window.speechSynthesis.getVoices() || []; }catch(e){ cachedVoices=[]; }
+  }
+}
+if('speechSynthesis' in window){
+  refreshVoiceList();
+  window.speechSynthesis.onvoiceschanged = refreshVoiceList;
+}
+function speak(text){
+  if(!state.settings.voice || !('speechSynthesis' in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'es-ES';
+    u.rate = 1.02; u.pitch = 1.05;
+    if(!cachedVoices.length) refreshVoiceList();
+    const esVoice = cachedVoices.find(v=>v.lang && v.lang.toLowerCase().startsWith('es'));
+    if(esVoice) u.voice = esVoice;
+    /* iOS Safari can silently drop an utterance queued right after cancel(); a tiny delay makes it reliable */
+    setTimeout(()=>{ try{ window.speechSynthesis.speak(u); }catch(e){ /* speech unavailable */ } }, 30);
+  }catch(e){ /* speech unavailable */ }
+}
+
+/* ============================================================
+   FIN AVATAR
+   ============================================================ */
+function finSVG(){
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="finGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f80ff"/><stop offset="100%" stop-color="#00e5ff"/>
+    </linearGradient></defs>
+    <circle cx="50" cy="55" r="34" fill="url(#finGrad)" opacity="0.92"/>
+    <rect x="46" y="14" width="8" height="14" rx="4" fill="#00e5ff"/>
+    <circle cx="50" cy="12" r="5" fill="#00ffcc"/>
+    <rect class="fin-visor" x="28" y="46" width="44" height="18" rx="9" fill="#e9f7ff"/>
+    <circle cx="40" cy="55" r="3.4" fill="#062045"/>
+    <circle cx="60" cy="55" r="3.4" fill="#062045"/>
+    <path d="M38 72 Q50 80 62 72" stroke="#062045" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+function initFinAvatars(){
+  document.getElementById('startFinHolder').innerHTML = `<div class="fin-avatar" style="width:80px;height:80px;">${finSVG()}</div>`;
+  document.getElementById('finAvatarGame').innerHTML = finSVG();
+  document.getElementById('finAvatarFail').innerHTML = finSVG();
+  document.getElementById('finAvatarFinal').innerHTML = finSVG();
+}
+function finSay(text, mood, targetId){
+  const bubble = document.getElementById(targetId||'finBubbleGame');
+  const avatarWrap = (targetId==='finBubbleGame') ? document.getElementById('finAvatarGame') : null;
+  if(bubble) bubble.innerHTML = text;
+  if(avatarWrap){
+    avatarWrap.className = 'fin-avatar talk ' + (mood||'');
+    setTimeout(()=>{ avatarWrap.className = 'fin-avatar ' + (mood||''); }, 700);
+  }
+  speak(text.replace(/<[^>]+>/g,''));
+}
+
+/* ============================================================
+   BOARD / PIECES / COLLISION DETECTION
+   ============================================================ */
+function emptyBoard(){
+  const b=[]; for(let r=0;r<BOARD_SIZE;r++){ b.push(new Array(BOARD_SIZE).fill(0)); }
+  return b;
+}
+function placeObstacles(count){
+  let placed=0, guard=0;
+  while(placed<count && guard<300){
+    guard++;
+    const r=Math.floor(Math.random()*BOARD_SIZE), c=Math.floor(Math.random()*BOARD_SIZE);
+    if(runtime.board[r][c]===0){ runtime.board[r][c]=2; placed++; }
+  }
+}
+function randomPiece(tierMax){
+  const pool = poolForTier(tierMax);
+  const key = pool[Math.floor(Math.random()*pool.length)];
+  const color = PALETTE[Math.floor(Math.random()*PALETTE.length)];
+  return {key, cells:SHAPES[key], color, used:false};
+}
+function refillTray(){
+  runtime.tray = [randomPiece(runtime.levelDef.tierMax), randomPiece(runtime.levelDef.tierMax), randomPiece(runtime.levelDef.tierMax)];
+  runtime.activePieceIndex = null;
+  renderTray();
+  checkNoMoves();
+}
+function shapeBounds(cells){
+  let maxR=0,maxC=0; cells.forEach(([r,c])=>{ maxR=Math.max(maxR,r); maxC=Math.max(maxC,c); });
+  return {rows:maxR+1, cols:maxC+1};
+}
+function canPlaceAt(cells, row, col){
+  for(const [dr,dc] of cells){
+    const r=row+dr, c=col+dc;
+    if(r<0||r>=BOARD_SIZE||c<0||c>=BOARD_SIZE) return false;
+    if(runtime.board[r][c]!==0) return false;
+  }
+  return true;
+}
+function pieceHasAnyPlacement(cells){
+  for(let r=0;r<BOARD_SIZE;r++) for(let c=0;c<BOARD_SIZE;c++) if(canPlaceAt(cells,r,c)) return true;
+  return false;
+}
+function checkNoMoves(){
+  const remaining = runtime.tray.filter(p=>!p.used);
+  if(remaining.length===0) return;
+  const anyPlayable = remaining.some(p=>pieceHasAnyPlacement(p.cells));
+  if(!anyPlayable){
+    if(state.powerups.shield>0){
+      state.powerups.shield--;
+      SFX.unlock();
+      finSay("🛡️ ¡Digital Shield activado! Te doy piezas nuevas para seguir invirtiendo.", 'happy');
+      refillTray();
+      saveGame();
+      renderPowerups();
+    } else {
+      triggerFail('moves');
+    }
+  }
+}
+
+/* ============================================================
+   RENDER: BOARD
+   ============================================================ */
+function renderBoardSkeleton(){
+  const boardEl = document.getElementById('board');
+  boardEl.innerHTML='';
+  for(let r=0;r<BOARD_SIZE;r++){
+    for(let c=0;c<BOARD_SIZE;c++){
+      const cell=document.createElement('div');
+      cell.className='cell'; cell.dataset.r=r; cell.dataset.c=c;
+      boardEl.appendChild(cell);
+    }
+  }
+}
+function renderBoardState(){
+  const cells = document.querySelectorAll('#board .cell');
+  cells.forEach(cell=>{
+    const r=+cell.dataset.r, c=+cell.dataset.c;
+    const v = runtime.board[r][c];
+    cell.classList.remove('filled','obstacle');
+    cell.style.background='';
+    if(v===1){ cell.classList.add('filled'); cell.style.background = runtime.colors[r][c]; }
+    else if(v===2){ cell.classList.add('obstacle'); }
+  });
+}
+function clearGhosts(){
+  document.querySelectorAll('#board .cell.ghost-ok, #board .cell.ghost-bad, #board .cell.ai-hint').forEach(c=>c.classList.remove('ghost-ok','ghost-bad','ai-hint'));
+}
+function showGhost(cells, row, col){
+  clearGhosts();
+  const ok = canPlaceAt(cells,row,col);
+  cells.forEach(([dr,dc])=>{
+    const r=row+dr, c=col+dc;
+    if(r>=0&&r<BOARD_SIZE&&c>=0&&c<BOARD_SIZE){
+      const el = document.querySelector(`#board .cell[data-r="${r}"][data-c="${c}"]`);
+      if(el) el.classList.add(ok?'ghost-ok':'ghost-bad');
+    }
+  });
+  return ok;
+}
+
+/* ============================================================
+   RENDER: TRAY
+   ============================================================ */
+function renderTray(){
+  const wrap = document.getElementById('trayWrap');
+  wrap.innerHTML='';
+  runtime.tray.forEach((piece, idx)=>{
+    const slot=document.createElement('div');
+    slot.className='tray-slot'+(piece.used?' used':'')+(runtime.activePieceIndex===idx?' selected':'');
+    slot.dataset.idx=idx;
+    if(!piece.used){
+      const bounds = shapeBounds(piece.cells);
+      const grid=document.createElement('div');
+      grid.className='tray-piece-grid';
+      const cellSize = Math.max(12, Math.floor(76/Math.max(bounds.rows,bounds.cols)));
+      grid.style.gridTemplateColumns = `repeat(${bounds.cols}, ${cellSize}px)`;
+      grid.style.gridTemplateRows = `repeat(${bounds.rows}, ${cellSize}px)`;
+      for(let r=0;r<bounds.rows;r++){
+        for(let c=0;c<bounds.cols;c++){
+          const has = piece.cells.some(([dr,dc])=>dr===r&&dc===c);
+          const pc=document.createElement('div');
+          pc.className='piece-cell';
+          pc.style.width=cellSize+'px'; pc.style.height=cellSize+'px';
+          pc.style.background = has? piece.color : 'transparent';
+          grid.appendChild(pc);
+        }
+      }
+      slot.appendChild(grid);
+      slot.addEventListener('pointerdown', (e)=>onTrayPointerDown(e, idx));
+    }
+    wrap.appendChild(slot);
+  });
+}
+
+/* ============================================================
+   DRAG & DROP (pointer events: mouse + touch unified)
+   ============================================================ */
+function boardRect(){ return document.getElementById('board').getBoundingClientRect(); }
+function cellSizePx(){ const r=boardRect(); return (r.width-16-7*3)/8; }
+
+function onTrayPointerDown(e, idx){
+  if(runtime.activePowerupMode) return;
+  const piece = runtime.tray[idx];
+  if(!piece || piece.used) return;
+  e.preventDefault();
+  ensureAudio();
+  runtime.dragging=true; runtime.dragPieceIndex=idx;
+  runtime.dragShape=piece.cells; runtime.dragColor=piece.color;
+  runtime.activePieceIndex = idx;
+  document.querySelectorAll('.tray-slot').forEach(s=>s.classList.remove('selected'));
+  const el = document.querySelector(`.tray-slot[data-idx="${idx}"]`);
+  if(el) el.classList.add('selected');
+
+  const bounds = shapeBounds(piece.cells);
+  const dragEl = document.createElement('div');
+  dragEl.className='dragging-piece';
+  const cs = Math.max(20, cellSizePx());
+  dragEl.style.gridTemplateColumns = `repeat(${bounds.cols}, ${cs}px)`;
+  dragEl.style.gridTemplateRows = `repeat(${bounds.rows}, ${cs}px)`;
+  for(let r=0;r<bounds.rows;r++) for(let c=0;c<bounds.cols;c++){
+    const has = piece.cells.some(([dr,dc])=>dr===r&&dc===c);
+    const pc=document.createElement('div');
+    pc.style.width=cs+'px'; pc.style.height=cs+'px'; pc.style.borderRadius='4px';
+    pc.style.background = has? piece.color : 'transparent';
+    dragEl.appendChild(pc);
+  }
+  document.body.appendChild(dragEl);
+  runtime.dragEl = dragEl;
+  positionDragEl(e.clientX, e.clientY, bounds, cs);
+
+  window.addEventListener('pointermove', onDragMove);
+  window.addEventListener('pointerup', onDragEnd);
+}
+const DRAG_LIFT = 44; /* fixed upward offset so a finger doesn't cover the piece */
+function positionDragEl(x,y,bounds,cs){
+  if(!runtime.dragEl) return;
+  runtime.dragEl.style.left = (x - (bounds.cols*cs)/2) + 'px';
+  runtime.dragEl.style.top = (y - (bounds.rows*cs)/2 - DRAG_LIFT) + 'px';
+}
+function pointerToCell(x,y,bounds,cs){
+  const rect = boardRect();
+  const originX = x - (bounds.cols*cs)/2;
+  const originY = y - (bounds.rows*cs)/2 - DRAG_LIFT;
+  let col = Math.round((originX - rect.left - 8) / (cs+3));
+  let row = Math.round((originY - rect.top - 8) / (cs+3));
+  col = Math.max(0, Math.min(BOARD_SIZE-bounds.cols, col));
+  row = Math.max(0, Math.min(BOARD_SIZE-bounds.rows, row));
+  return {row,col};
+}
+function onDragMove(e){
+  if(!runtime.dragging) return;
+  runtime.lastPointer={x:e.clientX,y:e.clientY};
+  const bounds = shapeBounds(runtime.dragShape);
+  const cs = Math.max(20, cellSizePx());
+  positionDragEl(e.clientX,e.clientY,bounds,cs);
+  const {row,col} = pointerToCell(e.clientX,e.clientY,bounds,cs);
+  showGhost(runtime.dragShape,row,col);
+}
+function onDragEnd(e){
+  window.removeEventListener('pointermove', onDragMove);
+  window.removeEventListener('pointerup', onDragEnd);
+  if(!runtime.dragging) return;
+  const bounds = shapeBounds(runtime.dragShape);
+  const cs = Math.max(20, cellSizePx());
+  const {row,col} = pointerToCell(e.clientX,e.clientY,bounds,cs);
+  clearGhosts();
+  if(runtime.dragEl){ runtime.dragEl.remove(); runtime.dragEl=null; }
+  runtime.dragging=false;
+  const idx = runtime.dragPieceIndex;
+  if(canPlaceAt(runtime.dragShape,row,col)){
+    commitPlacement(idx, row, col);
+  } else {
+    SFX.error();
+  }
+  runtime.dragPieceIndex=null;
+}
+
+/* ============================================================
+   SCORING / COMBO SYSTEM
+   ============================================================ */
+function addFloatingScore(text, x, y, color){
+  const pop=document.createElement('div');
+  pop.className='float-pop'; pop.textContent=text; pop.style.color=color||'#00e5ff';
+  pop.style.left=x+'px'; pop.style.top=y+'px';
+  document.body.appendChild(pop);
+  setTimeout(()=>pop.remove(), 1000);
+}
+function burstParticles(x,y,color,count){
+  for(let i=0;i<(count||10);i++){
+    const p=document.createElement('div');
+    p.className='particle-burst';
+    p.style.left=x+'px'; p.style.top=y+'px'; p.style.background=color;
+    const ang = Math.random()*Math.PI*2, dist=30+Math.random()*50;
+    p.style.setProperty('--dx', Math.cos(ang)*dist+'px');
+    p.style.setProperty('--dy', Math.sin(ang)*dist+'px');
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 700);
+  }
+}
+function commitPlacement(idx, row, col){
+  const piece = runtime.tray[idx];
+  piece.used = true;
+  piece.cells.forEach(([dr,dc])=>{
+    const r=row+dr, c=col+dc;
+    runtime.board[r][c]=1;
+    runtime.colors[r][c]=piece.color;
+  });
+  runtime.movesUsed++;
+  state.score += 10*piece.cells.length;
+  state.xp += 5*piece.cells.length;
+  SFX.place();
+  renderBoardState();
+  const rect = boardRect();
+  const cx = rect.left + (col+0.5)*cellSizePx() + 8;
+  const cy = rect.top + (row+0.5)*cellSizePx() + 8;
+  addFloatingScore('+'+(10*piece.cells.length), cx, cy, '#8fd6ff');
+
+  const cleared = detectAndClearLines();
+  renderTray();
+  updateHUD();
+  updateMissionProgress();
+  saveGame();
+
+  if(runtime.tray.every(p=>p.used)){
+    setTimeout(()=>refillTray(), 260);
+  } else {
+    checkNoMoves();
+  }
+}
+function detectAndClearLines(){
+  const fullRows=[]; const fullCols=[];
+  for(let r=0;r<BOARD_SIZE;r++){ if(runtime.board[r].every(v=>v!==0)) fullRows.push(r); }
+  for(let c=0;c<BOARD_SIZE;c++){
+    let full=true; for(let r=0;r<BOARD_SIZE;r++){ if(runtime.board[r][c]===0){ full=false; break; } }
+    if(full) fullCols.push(c);
+  }
+  const linesCleared = fullRows.length+fullCols.length;
+  if(linesCleared===0){
+    state.combo=0;
+    updateHUD();
+    return 0;
+  }
+  let blocksCleared=0;
+  const rect = boardRect();
+  const cs = cellSizePx();
+  fullRows.forEach(r=>{
+    for(let c=0;c<BOARD_SIZE;c++){
+      if(runtime.board[r][c]===1){ runtime.board[r][c]=0; blocksCleared++; flashClearCell(r,c); }
+    }
+  });
+  fullCols.forEach(c=>{
+    for(let r=0;r<BOARD_SIZE;r++){
+      if(runtime.board[r][c]===1){ runtime.board[r][c]=0; blocksCleared++; flashClearCell(r,c); }
+    }
+  });
+  renderBoardState();
+  runtime.linesClearedThisLevel += linesCleared;
+  runtime.blocksClearedThisLevel += blocksCleared;
+  state.combo++;
+  runtime.comboMaxThisLevel = Math.max(runtime.comboMaxThisLevel, linesCleared);
+  state.comboMax = Math.max(state.comboMax, linesCleared);
+
+  let gained=0, xpGained=0, label='';
+  if(linesCleared===1){
+    gained = 100; xpGained=25; label='+100';
+    SFX.lineClear();
+    finSay('¡Has optimizado tus recursos!','happy');
+  } else if(linesCleared===2){
+    gained = 100*2+250; xpGained=25*2+50; label='COMBO! +'+gained;
+    state.totalCombosAchieved++;
+    SFX.combo();
+    finSay('¡Excelente estrategia! Combo doble.','happy');
+  } else {
+    gained = 100*linesCleared+500; xpGained=25*linesCleared+100; label='MEGA COMBO! +'+gained;
+    state.totalCombosAchieved++;
+    state.megaCombos++;
+    SFX.megaCombo();
+    finSay('¡MEGA COMBO! Diversificaste como todo un experto.','happy');
+  }
+  state.score += gained; state.xp += xpGained;
+  const cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
+  addFloatingScore(label, cx, cy-20, linesCleared>=3?'#ffd54a':(linesCleared===2?'#00e676':'#00e5ff'));
+  burstParticles(cx,cy, linesCleared>=3?'#ffd54a':'#00e676', 14+linesCleared*4);
+  checkAchievements();
+  return linesCleared;
+}
+function flashClearCell(r,c){
+  const el = document.querySelector(`#board .cell[data-r="${r}"][data-c="${c}"]`);
+  if(!el) return;
+  el.classList.add('clearing');
+  setTimeout(()=>el.classList.remove('clearing'), 400);
+}
+
+/* ============================================================
+   POWER UPS
+   ============================================================ */
+const POWERUP_DEFS = [
+  {key:'boost', icon:'🚀', name:'Fintech Boost', unlockAt:0},
+  {key:'shield', icon:'🛡️', name:'Digital Shield', unlockAt:2},
+  {key:'smart', icon:'🔄', name:'Smart Block', unlockAt:5},
+  {key:'liquidity', icon:'💧', name:'Liquidity', unlockAt:9},
+  {key:'aimove', icon:'🤖', name:'AI Move', unlockAt:14},
+  {key:'blockchain', icon:'⛓️', name:'Blockchain', unlockAt:20}
+];
+function refreshPowerupUnlocks(){
+  const completedCount = Object.keys(state.levelCompleted).length;
+  POWERUP_DEFS.forEach(pu=>{
+    if(completedCount>=pu.unlockAt && !state.powerupsUnlocked[pu.key]){
+      state.powerupsUnlocked[pu.key]=true;
+      state.powerups[pu.key] = Math.max(state.powerups[pu.key],1);
+    }
+  });
+}
+function renderPowerups(){
+  const bar = document.getElementById('powerupBar');
+  bar.innerHTML='';
+  POWERUP_DEFS.forEach(pu=>{
+    const btn=document.createElement('div');
+    const unlocked = state.powerupsUnlocked[pu.key];
+    const count = state.powerups[pu.key]||0;
+    btn.className='powerup-btn'+(!unlocked?' locked':'')+(count===0&&unlocked?' zero':'')+(runtime.activePowerupMode===pu.key?' active-mode':'');
+    btn.innerHTML = `${pu.icon}<span class="pu-count">${unlocked?count:'🔒'}</span>`;
+    btn.title = pu.name;
+    if(unlocked && count>0) btn.addEventListener('click', ()=>activatePowerup(pu.key));
+    bar.appendChild(btn);
+  });
+}
+function activatePowerup(key){
+  if(state.powerups[key]<=0) return;
+  ensureAudio();
+  if(key==='boost'){
+    runtime.activePowerupMode='boost'; renderPowerups();
+    finSay('🚀 Fintech Boost activo: toca una fila para eliminarla.', 'happy');
+  } else if(key==='shield'){
+    state.powerups.shield--; state.powerupsUsedTotal++; runtime.powerupsUsedThisLevel++;
+    SFX.powerup(); finSay('🛡️ Digital Shield listo. Te protegerá si te quedas sin movimientos.', 'happy');
+    renderPowerups(); saveGame(); updateMissionProgress(); checkAchievements();
+  } else if(key==='smart'){
+    runtime.activePowerupMode='smart'; renderPowerups();
+    finSay('🔄 Smart Block activo: toca una pieza de tu bandeja para cambiarla.', 'happy');
+  } else if(key==='liquidity'){
+    runtime.activePowerupMode='liquidity'; runtime.liquiditySelection=[]; renderPowerups();
+    finSay('💧 Liquidity activo: selecciona hasta 5 bloques para liquidarlos y confirma.', 'happy');
+  } else if(key==='aimove'){
+    state.powerups.aimove--; state.powerupsUsedTotal++; runtime.powerupsUsedThisLevel++;
+    suggestBestMove();
+    SFX.powerup(); renderPowerups(); saveGame(); updateMissionProgress(); checkAchievements();
+  } else if(key==='blockchain'){
+    runtime.activePowerupMode='blockchain'; renderPowerups();
+    finSay('⛓️ Blockchain activo: toca un bloque para conectar su fila y columna.', 'happy');
+  }
+}
+function handleBoardPowerupClick(r,c){
+  const mode = runtime.activePowerupMode;
+  if(mode==='boost'){
+    if(runtime.board[r].some(v=>v===1)){
+      for(let cc=0;cc<BOARD_SIZE;cc++){ if(runtime.board[r][cc]===1){ runtime.board[r][cc]=0; runtime.blocksClearedThisLevel++; flashClearCell(r,cc);} }
+      renderBoardState();
+      state.powerups.boost--; state.powerupsUsedTotal++; runtime.powerupsUsedThisLevel++;
+      state.score+=250; state.xp+=50;
+      SFX.combo();
+      finSay('🚀 ¡Fila liquidada con Fintech Boost!','happy');
+      runtime.activePowerupMode=null; renderPowerups(); updateHUD(); updateMissionProgress(); saveGame(); checkAchievements();
+      checkNoMoves();
+    }
+  } else if(mode==='blockchain'){
+    if(runtime.board[r][c]!==0){
+      let count=0;
+      for(let cc=0;cc<BOARD_SIZE;cc++){ if(runtime.board[r][cc]===1){ runtime.board[r][cc]=0; count++; flashClearCell(r,cc);} }
+      for(let rr=0;rr<BOARD_SIZE;rr++){ if(runtime.board[rr][c]===1){ runtime.board[rr][c]=0; count++; flashClearCell(rr,c);} }
+      renderBoardState();
+      runtime.blocksClearedThisLevel += count;
+      state.powerups.blockchain--; state.powerupsUsedTotal++; runtime.powerupsUsedThisLevel++;
+      state.score+=250; state.xp+=50; state.totalCombosAchieved++;
+      SFX.combo();
+      finSay('⛓️ ¡Bloques conectados en cadena!','happy');
+      runtime.activePowerupMode=null; renderPowerups(); updateHUD(); updateMissionProgress(); saveGame(); checkAchievements();
+      checkNoMoves();
+    }
+  } else if(mode==='liquidity'){
+    if(runtime.board[r][c]===1){
+      const key=r+'_'+c;
+      const cellEl = document.querySelector(`#board .cell[data-r="${r}"][data-c="${c}"]`);
+      if(runtime.liquiditySelection.includes(key)){
+        runtime.liquiditySelection = runtime.liquiditySelection.filter(k=>k!==key);
+        if(cellEl) cellEl.classList.remove('liquidity-pick');
+      } else if(runtime.liquiditySelection.length<5){
+        runtime.liquiditySelection.push(key);
+        if(cellEl) cellEl.classList.add('liquidity-pick');
+      }
+    }
+  }
+}
+function confirmLiquidity(){
+  if(runtime.activePowerupMode!=='liquidity') return;
+  runtime.liquiditySelection.forEach(key=>{
+    const [r,c]=key.split('_').map(Number);
+    if(runtime.board[r][c]===1){ runtime.board[r][c]=0; runtime.blocksClearedThisLevel++; flashClearCell(r,c); }
+  });
+  renderBoardState();
+  state.powerups.liquidity--; state.powerupsUsedTotal++; runtime.powerupsUsedThisLevel++;
+  state.score += 50*runtime.liquiditySelection.length; state.xp += 15*runtime.liquiditySelection.length;
+  SFX.powerup();
+  finSay('💧 ¡Liquidez generada! Espacio libre en tu portafolio.', 'happy');
+  runtime.activePowerupMode=null; runtime.liquiditySelection=[];
+  renderPowerups(); updateHUD(); updateMissionProgress(); saveGame(); checkAchievements(); checkNoMoves();
+}
+function handleTrayPowerupClick(idx){
+  if(runtime.activePowerupMode==='smart'){
+    const piece = runtime.tray[idx];
+    if(piece && !piece.used){
+      runtime.tray[idx] = randomPiece(runtime.levelDef.tierMax);
+      state.powerups.smart--; state.powerupsUsedTotal++; runtime.powerupsUsedThisLevel++;
+      SFX.powerup();
+      finSay('🔄 ¡Pieza optimizada con Smart Block!', 'happy');
+      runtime.activePowerupMode=null; renderPowerups(); renderTray(); saveGame(); updateMissionProgress(); checkAchievements();
+    }
+  }
+}
+function suggestBestMove(){
+  let best=null;
+  runtime.tray.forEach((piece,idx)=>{
+    if(piece.used) return;
+    for(let r=0;r<BOARD_SIZE;r++) for(let c=0;c<BOARD_SIZE;c++){
+      if(canPlaceAt(piece.cells,r,c)){
+        const testBoard = runtime.board.map(row=>row.slice());
+        piece.cells.forEach(([dr,dc])=>{ testBoard[r+dr][c+dc]=1; });
+        let lines=0;
+        for(let rr=0;rr<BOARD_SIZE;rr++) if(testBoard[rr].every(v=>v!==0)) lines++;
+        for(let cc=0;cc<BOARD_SIZE;cc++){ let full=true; for(let rr=0;rr<BOARD_SIZE;rr++) if(testBoard[rr][cc]===0){full=false;break;} if(full) lines++; }
+        const score = lines*100 + piece.cells.length;
+        if(!best || score>best.score) best={idx,r,c,score};
+      }
+    }
+  });
+  if(best){
+    const piece = runtime.tray[best.idx];
+    piece.cells.forEach(([dr,dc])=>{
+      const el = document.querySelector(`#board .cell[data-r="${best.r+dr}"][data-c="${best.c+dc}"]`);
+      if(el) el.classList.add('ai-hint');
+    });
+    const slot = document.querySelector(`.tray-slot[data-idx="${best.idx}"]`);
+    if(slot){ slot.style.outline='2px solid #ffd54a'; }
+    finSay('🤖 IA sugiere: coloca esa pieza destacada en la zona iluminada.', 'happy');
+    setTimeout(()=>{ clearGhosts(); if(slot) slot.style.outline=''; }, 3000);
+  } else {
+    finSay('🤖 No encuentro una jugada perfecta ahora mismo, ¡confía en tu instinto!', 'sad');
+  }
+}
+
+/* ============================================================
+   MISSION / LEVEL COMPLETION
+   ============================================================ */
+function updateMissionProgress(){
+  const lv = runtime.levelDef;
+  let progress=0, met=false;
+  switch(lv.missionType){
+    case 'score': progress = state.score/lv.scoreTarget; met = state.score>=lv.scoreTarget; break;
+    case 'lines': progress = runtime.linesClearedThisLevel/lv.linesTarget; met = runtime.linesClearedThisLevel>=lv.linesTarget; break;
+    case 'combo': progress = runtime.comboMaxThisLevel/lv.comboTarget; met = runtime.comboMaxThisLevel>=lv.comboTarget; break;
+    case 'blocks': progress = runtime.blocksClearedThisLevel/lv.blocksTarget; met = runtime.blocksClearedThisLevel>=lv.blocksTarget; break;
+    case 'moves': progress = runtime.linesClearedThisLevel/lv.linesTarget; met = runtime.linesClearedThisLevel>=lv.linesTarget; break;
+    case 'powerup': progress = Math.min(runtime.powerupsUsedThisLevel,1)*0.5 + Math.min(runtime.linesClearedThisLevel/lv.linesTarget,1)*0.5; met = runtime.powerupsUsedThisLevel>=1 && runtime.linesClearedThisLevel>=lv.linesTarget; break;
+    case 'boss': progress = Math.min(state.score/lv.scoreTarget,1)*0.5 + Math.min(runtime.linesClearedThisLevel/lv.linesTarget,1)*0.5; met = state.score>=lv.scoreTarget && runtime.linesClearedThisLevel>=lv.linesTarget; break;
+  }
+  document.getElementById('missionFill').style.width = Math.min(100,Math.round(progress*100))+'%';
+  if(lv.moveLimit && runtime.movesUsed>=lv.moveLimit && !met){
+    triggerFail('moves'); return;
+  }
+  if(met && !runtime.levelFinished){
+    runtime.levelFinished = true;
+    setTimeout(()=>completeLevel(), 350);
+  }
+}
+function completeLevel(){
+  stopTimer();
+  const lv = runtime.levelDef;
+  state.score += 1000; state.xp += 100;
+  let stars=1;
+  if(state.score>=lv.star2) stars=2;
+  if(state.score>=lv.star3) stars=3;
+  state.xp += stars*50;
+
+  state.highScore = Math.max(state.highScore, state.score);
+  state.totalScore += state.score;
+  state.totalXP += state.xp;
+  state.levelCompleted[lv.id]=true;
+  state.conceptsUnlocked[lv.id]=true;
+  const prevStars = state.levelStars[lv.id]||0;
+  state.levelStars[lv.id] = Math.max(prevStars, stars);
+  state.unlockedLevels = Math.max(state.unlockedLevels, lv.id+1);
+  if(runtime.movesUsed<10) state.speedClearAchieved = true;
+
+  refreshPowerupUnlocks();
+  const randomUnlockedKeys = POWERUP_DEFS.filter(p=>state.powerupsUnlocked[p.key]).map(p=>p.key);
+  if(randomUnlockedKeys.length){
+    const k = randomUnlockedKeys[Math.floor(Math.random()*randomUnlockedKeys.length)];
+    state.powerups[k] = (state.powerups[k]||0)+1;
+  }
+
+  saveGame();
+  SFX.levelComplete();
+  finSay('¡Nivel financiero superado!', 'happy');
+
+  document.getElementById('completeXP').textContent = '+'+state.xp+' XP';
+  const starsRow = document.getElementById('completeStars');
+  starsRow.innerHTML='';
+  for(let i=0;i<3;i++){
+    const s=document.createElement('span');
+    s.textContent='★'; s.className = i<stars? 'star-lit':'star-dim';
+    starsRow.appendChild(s);
+  }
+  if(stars>=1) setTimeout(()=>SFX.star(),150);
+  const quotes = [
+    '"Excelente estrategia financiera."',
+    '"Tu portafolio de decisiones está creciendo."',
+    '"Cada línea completada es un paso hacia la libertad financiera."',
+    '"Diversificaste tus movimientos como un profesional."'
+  ];
+  document.getElementById('completeQuote').textContent = quotes[Math.floor(Math.random()*quotes.length)];
+  document.getElementById('completeConceptName').textContent = '¿QUÉ ES ' + lv.concept.toUpperCase() + '?';
+  document.getElementById('completeConceptText').textContent = lv.knowledge;
+
+  checkAchievements();
+  renderPowerups();
+  updateHUD();
+
+  if(lv.id===TOTAL_LEVELS){
+    setTimeout(()=>showFinalMaster(), 900);
+  } else {
+    document.getElementById('overlayComplete').classList.add('active');
+  }
+}
+function triggerFail(reason){
+  if(runtime.levelFinished) return;
+  stopTimer();
+  const title = reason==='time' ? '⏱ TIEMPO AGOTADO' : 'SIN MOVIMIENTOS';
+  const quote = reason==='time' ? '"Los mercados no esperan, pero tú puedes volver a intentarlo."' : '"No pasa nada. Analiza el tablero y prueba otra estrategia."';
+  document.getElementById('failTitle').textContent = title;
+  document.getElementById('failQuote').textContent = quote;
+  SFX.error();
+  finSay(quote.replace(/"/g,''), 'sad');
+  document.getElementById('overlayFail').classList.add('active');
+}
+
+/* ============================================================
+   ACHIEVEMENTS CHECK
+   ============================================================ */
+function checkAchievements(){
+  let unlockedNew=false;
+  ACHIEVEMENTS.forEach(a=>{
+    if(!state.achievements[a.id] && a.check(state)){
+      state.achievements[a.id]=true;
+      unlockedNew=true;
+      showToast(a);
+    }
+  });
+  if(unlockedNew) saveGame();
+}
+function showToast(a){
+  document.getElementById('toastIcon').textContent = a.icon;
+  document.getElementById('toastName').textContent = a.name;
+  const toast = document.getElementById('achToast');
+  toast.classList.add('show');
+  SFX.unlock();
+  setTimeout(()=>toast.classList.remove('show'), 2600);
+}
+
+/* ============================================================
+   HUD / UI
+   ============================================================ */
+function updateHUD(){
+  document.getElementById('hudScore').textContent = state.score;
+  document.getElementById('hudHigh').textContent = state.highScore;
+  document.getElementById('hudCombo').textContent = 'x'+state.combo;
+  document.getElementById('hudLevel').textContent = state.currentLevel;
+}
+function startTimerIfNeeded(){
+  const lv = runtime.levelDef;
+  const row = document.getElementById('timerRow');
+  if(lv.timeLimit){
+    row.style.display='flex';
+    runtime.timeRemaining = lv.timeLimit;
+    document.getElementById('timerVal').textContent = runtime.timeRemaining;
+    runtime.timerHandle = setInterval(()=>{
+      runtime.timeRemaining--;
+      document.getElementById('timerVal').textContent = Math.max(0,runtime.timeRemaining);
+      if(runtime.timeRemaining<=0){
+        stopTimer();
+        if(!runtime.levelFinished) triggerFail('time');
+      }
+    },1000);
+  } else {
+    row.style.display='none';
+  }
+}
+function stopTimer(){ if(runtime.timerHandle){ clearInterval(runtime.timerHandle); runtime.timerHandle=null; } }
+
+/* ============================================================
+   SCREEN NAVIGATION
+   ============================================================ */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+}
+document.querySelectorAll('[data-nav]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    stopTimer();
+    showScreen(btn.dataset.nav);
+  });
+});
+
+/* ============================================================
+   LEVEL MAP RENDER
+   ============================================================ */
+function renderLevelMap(){
+  const container = document.getElementById('worldsContainer');
+  container.innerHTML='';
+  let levelOffset=0;
+  for(let w=1; w<=WORLD_SIZES.length; w++){
+    const worldSize = WORLD_SIZES[w-1];
+    const block=document.createElement('div');
+    block.className='world-block world-'+w;
+    const header=document.createElement('div');
+    header.className='world-header glass';
+    header.innerHTML = `${WORLD_ICONS[w-1]} MUNDO ${w} — ${WORLD_NAMES[w-1]}`;
+    block.appendChild(header);
+    const grid=document.createElement('div');
+    grid.className='level-grid';
+    for(let i=1;i<=worldSize;i++){
+      const n=levelOffset+i;
+      const lv=LEVELS[n-1];
+      const node=document.createElement('div');
+      const locked = n>state.unlockedLevels;
+      const done = !!state.levelCompleted[n];
+      const stars = state.levelStars[n]||0;
+      node.className='level-node glass'+(locked?' locked':'')+(done?' done':'')+(lv.isBoss?' boss':'');
+      if(locked){
+        node.innerHTML = `<span class="lock-ic">🔒</span>`;
+      } else {
+        node.innerHTML = `<span>${done?'✓':''} ${n}</span><span class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</span>`;
+        node.addEventListener('click', ()=>openPreIntro(n));
+      }
+      grid.appendChild(node);
+    }
+    block.appendChild(grid);
+    container.appendChild(block);
+    levelOffset += worldSize;
+  }
+}
+
+/* ============================================================
+   PRE-LEVEL INTRO / LEVEL START
+   ============================================================ */
+function openPreIntro(n){
+  state.currentLevel = n;
+  const lv = LEVELS[n-1];
+  document.getElementById('preIntroWorld').textContent = 'MUNDO '+lv.world+' · '+WORLD_NAMES[lv.world-1];
+  document.getElementById('preIntroLevelTitle').textContent = (lv.isBoss?'⚡ NIVEL '+n+' — RETO':'NIVEL '+n)+' · '+lv.concept.toUpperCase();
+  document.getElementById('preIntroTeaser').textContent = '¿Sabías que '+lv.teaser+'?';
+  document.getElementById('preIntroMission').textContent = 'Misión: '+lv.missionText;
+  document.getElementById('overlayPreintro').classList.add('active');
+  speak('Nivel '+n+'. '+lv.concept+'. '+lv.missionText);
+}
+function beginLevel(){
+  document.getElementById('overlayPreintro').classList.remove('active');
+  ensureAudio(); startMusic();
+  const n = state.currentLevel;
+  const lv = LEVELS[n-1];
+  runtime.levelDef = lv;
+  runtime.board = emptyBoard();
+  runtime.colors = emptyBoard().map(row=>row.map(()=>null));
+  placeObstacles(lv.obstacles);
+  runtime.movesUsed=0; runtime.linesClearedThisLevel=0; runtime.blocksClearedThisLevel=0;
+  runtime.comboMaxThisLevel=0; runtime.powerupsUsedThisLevel=0; runtime.levelFinished=false;
+  runtime.activePowerupMode=null; runtime.liquiditySelection=[];
+  state.score=0; state.combo=0;
+
+  document.getElementById('gameLevelTitle').textContent = 'NIVEL '+n+' · '+lv.concept.toUpperCase();
+  document.getElementById('missionText').textContent = 'Misión: '+lv.missionText;
+  document.getElementById('missionFill').style.width='0%';
+  document.getElementById('finBubbleGame').textContent = '¡Vamos! Tu misión: '+lv.missionText;
+
+  renderBoardSkeleton();
+  renderBoardState();
+  refillTray();
+  refreshPowerupUnlocks();
+  renderPowerups();
+  updateHUD();
+  startTimerIfNeeded();
+  showScreen('game');
+}
+document.getElementById('btnStartLevelGo').addEventListener('click', beginLevel);
+
+/* board click handling (for power-up modes, since drag handles normal placement) */
+document.getElementById('board').addEventListener('pointerdown', (e)=>{
+  const cellEl = e.target.closest('.cell');
+  if(!cellEl || !runtime.activePowerupMode) return;
+  const r=+cellEl.dataset.r, c=+cellEl.dataset.c;
+  handleBoardPowerupClick(r,c);
+});
+document.getElementById('trayWrap').addEventListener('pointerdown', (e)=>{
+  if(runtime.activePowerupMode!=='smart') return;
+  const slot = e.target.closest('.tray-slot');
+  if(!slot) return;
+  handleTrayPowerupClick(+slot.dataset.idx);
+}, true);
+
+/* ============================================================
+   TOP-LEVEL UI EVENT WIRING
+   ============================================================ */
+initFinAvatars();
+document.getElementById('btnPlay').addEventListener('click', ()=>{ renderLevelMap(); showScreen('levelmap'); });
+document.getElementById('btnAcademyMenu').addEventListener('click', ()=>{ renderAcademy(); showScreen('academy'); });
+document.getElementById('btnAchMenu').addEventListener('click', ()=>{ renderAchievements(); showScreen('achievements'); });
+document.getElementById('btnSettingsMenu').addEventListener('click', ()=>{ renderSettings(); showScreen('settings'); });
+document.getElementById('btnHowMenu').addEventListener('click', ()=>showScreen('howto'));
+document.getElementById('btnGamePause').addEventListener('click', ()=>{ stopTimer(); renderLevelMap(); showScreen('levelmap'); });
+document.getElementById('btnGameSound').addEventListener('click', ()=>{
+  state.settings.sound=!state.settings.sound; saveGame();
+  document.getElementById('btnGameSound').textContent = state.settings.sound?'🔊':'🔇';
+});
+
+document.getElementById('btnCompleteNext').addEventListener('click', ()=>{
+  document.getElementById('overlayComplete').classList.remove('active');
+  const next = state.currentLevel+1;
+  if(next<=50) openPreIntro(next); else { renderLevelMap(); showScreen('levelmap'); }
+});
+document.getElementById('btnCompleteMap').addEventListener('click', ()=>{
+  document.getElementById('overlayComplete').classList.remove('active');
+  renderLevelMap(); showScreen('levelmap');
+});
+document.getElementById('btnCompleteAcademy').addEventListener('click', ()=>{
+  document.getElementById('overlayComplete').classList.remove('active');
+  renderAcademy(); showScreen('academy');
+});
+document.getElementById('btnFailRetry').addEventListener('click', ()=>{
+  document.getElementById('overlayFail').classList.remove('active');
+  beginLevel();
+});
+document.getElementById('btnFailMap').addEventListener('click', ()=>{
+  document.getElementById('overlayFail').classList.remove('active');
+  renderLevelMap(); showScreen('levelmap');
+});
+document.getElementById('btnFinalReplay').addEventListener('click', ()=>{ renderLevelMap(); showScreen('levelmap'); });
+document.getElementById('btnFinalAcademy').addEventListener('click', ()=>{ renderAcademy(); showScreen('academy'); });
+
+/* Liquidity confirm: click on board twice quickly won't confirm; add a floating confirm via powerup bar tap of same icon */
+document.getElementById('powerupBar').addEventListener('pointerdown', (e)=>{
+  const btn = e.target.closest('.powerup-btn');
+  if(!btn) return;
+  if(runtime.activePowerupMode==='liquidity'){
+    // second click on the liquidity icon while active confirms selection
+    const idx = Array.from(btn.parentNode.children).indexOf(btn);
+    if(POWERUP_DEFS[idx] && POWERUP_DEFS[idx].key==='liquidity' && runtime.liquiditySelection.length>0){
+      confirmLiquidity();
+    }
+  }
+});
+
+/* ============================================================
+   ACHIEVEMENTS SCREEN
+   ============================================================ */
+function renderAchievements(){
+  const grid=document.getElementById('achGrid');
+  grid.innerHTML='';
+  ACHIEVEMENTS.forEach(a=>{
+    const unlocked = !!state.achievements[a.id];
+    const card=document.createElement('div');
+    card.className='ach-card glass'+(unlocked?'':' locked');
+    card.innerHTML = `<span class="a-ic">${a.icon}</span><span class="a-name">${a.name}</span><span class="a-desc">${a.desc}</span>`;
+    grid.appendChild(card);
+  });
+}
+
+/* ============================================================
+   ACADEMY SCREEN
+   ============================================================ */
+function renderAcademy(){
+  const grid=document.getElementById('conceptGrid');
+  grid.innerHTML='';
+  CONCEPTS.forEach((name,i)=>{
+    const n=i+1;
+    const unlocked = !!state.conceptsUnlocked[n];
+    const card=document.createElement('div');
+    card.className='concept-card glass'+(unlocked?'':' locked');
+    card.innerHTML = `<span class="c-num">NIVEL ${n}</span><span class="c-name">${unlocked?name:'???'}</span>`;
+    if(unlocked) card.addEventListener('click', ()=>openConceptModal(name));
+    grid.appendChild(card);
+  });
+}
+function openConceptModal(name){
+  document.getElementById('modalConceptName').textContent = name.toUpperCase();
+  document.getElementById('modalConceptText').textContent = KNOWLEDGE[name];
+  document.getElementById('modalConcept').classList.add('active');
+  speak(name+'. '+KNOWLEDGE[name]);
+}
+document.getElementById('btnCloseModal').addEventListener('click', ()=>document.getElementById('modalConcept').classList.remove('active'));
+
+/* ============================================================
+   SETTINGS SCREEN
+   ============================================================ */
+function renderSettings(){
+  document.getElementById('swSound').classList.toggle('on', state.settings.sound);
+  document.getElementById('swVoice').classList.toggle('on', state.settings.voice);
+  document.getElementById('swMusic').classList.toggle('on', state.settings.music);
+}
+document.getElementById('swSound').addEventListener('click', ()=>{
+  state.settings.sound=!state.settings.sound; renderSettings(); saveGame();
+});
+document.getElementById('swVoice').addEventListener('click', ()=>{
+  state.settings.voice=!state.settings.voice; renderSettings(); saveGame();
+});
+document.getElementById('swMusic').addEventListener('click', ()=>{
+  state.settings.music=!state.settings.music; renderSettings(); saveGame();
+  if(state.settings.music) startMusic(); else stopMusic();
+});
+document.getElementById('btnResetProgress').addEventListener('click', ()=>{
+  if(confirm('¿Seguro que quieres borrar todo tu progreso guardado?')){
+    localStorage.removeItem(SAVE_KEY);
+    location.reload();
+  }
+});
+
+/* ============================================================
+   FINAL MASTER SCREEN
+   ============================================================ */
+function showFinalMaster(){
+  document.getElementById('finalScore').textContent = state.totalScore;
+  document.getElementById('finalXP').textContent = state.totalXP;
+  document.getElementById('finalLevels').textContent = Object.keys(state.levelCompleted).length+'/'+TOTAL_LEVELS;
+  document.getElementById('finalConcepts').textContent = Object.keys(state.conceptsUnlocked).length+'/'+TOTAL_LEVELS;
+  document.getElementById('finalAch').textContent = Object.keys(state.achievements).length+'/'+ACHIEVEMENTS.length;
+  SFX.level50();
+  finSay('¡Felicidades! Has completado los '+TOTAL_LEVELS+' niveles de FinTech Blocks.', 'happy');
+  showScreen('final');
+}
+
+/* ============================================================
+   BACKGROUND PARTICLES (decorative)
+   ============================================================ */
+(function initParticles(){
+  const holder = document.getElementById('bgParticles');
+  for(let i=0;i<26;i++){
+    const s=document.createElement('span');
+    s.style.left = Math.random()*100+'%';
+    s.style.animationDuration = (8+Math.random()*14)+'s';
+    s.style.animationDelay = (Math.random()*10)+'s';
+    holder.appendChild(s);
+  }
+})();
+
+/* ============================================================
+   RESPONSIVE: recompute drag sizing on resize/orientation change
+   ============================================================ */
+window.addEventListener('resize', ()=>{ /* board uses relative sizing via CSS, no-op needed */ });
+
+/* ============================================================
+   INIT
+   ============================================================ */
+updateHUD();
+showScreen('start');
+</script>
+</body>
+</html>
